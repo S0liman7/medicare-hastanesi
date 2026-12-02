@@ -1,0 +1,369 @@
+{
+  "brand": {
+    "name": "MediCare Hastanesi",
+    "short": "MediCare",
+    "tagline": "Ataşehir, Istanbul"
+  },
+  "common": {
+    "close": "Close",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "search": "Search",
+    "skipToContent": "Skip to content",
+    "loading": "Loading…",
+    "loadFailed": "Couldn’t load this information.",
+    "retry": "Try again",
+    "home": "Home",
+    "demo": "Demo",
+    "comingInPhase": "Coming in phase {{phase}}",
+    "previous": "Previous",
+    "next": "Next",
+    "learnMore": "Details"
+  },
+  "nav": {
+    "label": "Main menu",
+    "polyclinics": "Polyclinics",
+    "doctors": "Our doctors",
+    "insurers": "Insurers",
+    "faq": "FAQ",
+    "contact": "Getting here",
+    "login": "Sign in",
+    "book": "Book appointment",
+    "design": "Design system"
+  },
+  "prefs": {
+    "language": "Language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme",
+    "languages": {
+      "tr": "Türkçe",
+      "en": "English",
+      "ar": "العربية"
+    }
+  },
+  "emergency": {
+    "bar": "In an emergency, call 112 now",
+    "call": "Call 112",
+    "callCenter": "Call centre",
+    "banner": "In an emergency, call 112 now",
+    "bannerBody": "Don’t wait if you have chest pain, trouble breathing, signs of a stroke, heavy bleeding or thoughts of harming yourself."
+  },
+  "hero": {
+    "badge": "SGK and private insurance accepted",
+    "title": "The right doctor for your health, at the right time.",
+    "subtitle": "Book online, see your results and ask MediAsistan anything, day or night. In Ataşehir, Istanbul, with SGK and contracted private insurers.",
+    "book": "Book appointment",
+    "assistant": "Talk to MediAsistan",
+    "trust": ["24/7 emergency care", "Results in e-Nabız", "Your data stays in Türkiye"],
+    "card": {
+      "label": "Sample appointment",
+      "doctor": "Prof. Dr. Ayşe Yıldırım",
+      "department": "Cardiology",
+      "when": "Tomorrow, 09:30",
+      "status": "Confirmed",
+      "reminder": "SMS reminder 1 day before"
+    },
+    "chat": {
+      "user": "My knee hurts when I run. Which department should I see?",
+      "bot": "Orthopaedics looks right. Shall I show you the available times?"
+    }
+  },
+  "stats": {
+    "label": "MediCare in numbers",
+    "years": "years of experience",
+    "polyclinics": "polyclinics",
+    "visits": "visits a year",
+    "beds": "beds"
+  },
+  "polyclinics": {
+    "title": "Polyclinics",
+    "subtitle": "Nine specialties and an emergency department with its own entrance. Choose a department and we’ll find the right doctor and time together.",
+    "doctorCount_one": "{{count}} doctor",
+    "doctorCount_other": "{{count}} doctors",
+    "book": "Book",
+    "emergencyBadge": "24/7",
+    "emergencyAction": "Call 112",
+    "notSure": "Not sure which department you need?",
+    "askAssistant": "Ask MediAsistan"
+  },
+  "doctors": {
+    "title": "Our doctors",
+    "subtitle": "Meet our experienced specialists. Swipe the cards or use the arrow keys.",
+    "experience_one": "{{count}} year of experience",
+    "experience_other": "{{count}} years of experience",
+    "speaks": "Languages spoken",
+    "book": "Book",
+    "titles": {
+      "DR": "Dr.",
+      "OP_DR": "Op. Dr.",
+      "UZM_DR": "Uzm. Dr.",
+      "DOC_DR": "Assoc. Prof. Dr.",
+      "PROF_DR": "Prof. Dr."
+    },
+    "languageNames": {
+      "tr": "Turkish",
+      "en": "English",
+      "ar": "Arabic",
+      "de": "German"
+    }
+  },
+  "features": {
+    "title": "Less time spent at the hospital",
+    "subtitle": "Every step from booking to the invoice, in one account.",
+    "items": {
+      "booking": {
+        "title": "Online booking",
+        "body": "Choose a department and doctor, then reserve a time. We send an SMS reminder the day before."
+      },
+      "assistant": {
+        "title": "MediAsistan, 24/7",
+        "body": "Find out which polyclinic to visit and check your appointments and results, just by chatting."
+      },
+      "results": {
+        "title": "Results and e-prescriptions",
+        "body": "Your test results and prescriptions appear in your account and in e-Nabız as soon as they’re ready."
+      },
+      "insurance": {
+        "title": "SGK and private insurance",
+        "body": "Insurance approval happens at registration, and you see your co-payment when you book."
+      },
+      "privacy": {
+        "title": "KVKK compliant",
+        "body": "Your health data is stored encrypted, and only on servers in Türkiye."
+      },
+      "emergency": {
+        "title": "Separate emergency entrance",
+        "body": "Adult and paediatric emergency care, open day and night. The ambulance entrance is at Block C."
+      }
+    }
+  },
+  "insurers": {
+    "title": "Contracted insurers",
+    "subtitle": "Direct approval for SGK patients and for holders of contracted private or supplementary health insurance.",
+    "types": {
+      "SGK": "Social security",
+      "PRIVATE_INSURANCE": "Private insurance",
+      "SUPPLEMENTARY": "Supplementary health insurance",
+      "SELF_PAY": "Self-pay"
+    },
+    "note": "Insurance company names are fictional."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "subtitle": "Can’t find your answer? Ask MediAsistan or call our call centre.",
+    "items": [
+      {
+        "q": "How do I book an appointment?",
+        "a": "Use the “Book appointment” button on this site, write to MediAsistan, or call our call centre. We send an SMS reminder the day before your appointment."
+      },
+      {
+        "q": "Can I be seen with SGK, and how much will I pay?",
+        "a": "Yes, we are contracted with SGK. Private hospitals charge the legal co-payment and an additional fee within the limits SGK allows. You see the amount when you book."
+      },
+      {
+        "q": "Is my private insurance or supplementary policy accepted?",
+        "a": "Our contracted insurers are listed on this page. A supplementary health insurance (TSS) policy is used together with SGK and can cover the additional fee; cover depends on your policy."
+      },
+      {
+        "q": "How do I see my test results?",
+        "a": "Your results appear in your account as soon as they’re ready, and we let you know by SMS. They are also sent to e-Nabız."
+      },
+      {
+        "q": "What are the visiting hours?",
+        "a": "Patients can have visitors every day from 13:00 to 15:00 and from 18:00 to 20:00. Intensive care visits are from 14:00 to 14:30."
+      },
+      {
+        "q": "Does MediAsistan replace a doctor?",
+        "a": "No. MediAsistan is an assistant, not a doctor. It doesn’t diagnose or recommend medicines; it helps you find the right polyclinic and manage appointments. In an emergency, call 112 now."
+      }
+    ]
+  },
+  "location": {
+    "title": "Getting here and contact",
+    "subtitle": "We are a 10-minute walk from Kozyatağı metro station.",
+    "address": "Address",
+    "hours": "Polyclinic hours",
+    "visiting": "Visiting hours",
+    "parking": "Parking",
+    "transport": "Public transport",
+    "phone": "Phone",
+    "email": "Email",
+    "loadMap": "Load map",
+    "mapConsent": "The map loads from OpenStreetMap, which receives your IP address when it does.",
+    "mapTitle": "Location of MediCare Hastanesi on OpenStreetMap",
+    "directions": "Get directions",
+    "mapAlt": "Schematic map showing the hospital’s location in Ataşehir"
+  },
+  "cta": {
+    "title": "Book your appointment today",
+    "subtitle": "Find the right doctor and time in two minutes, or ask MediAsistan which department you need.",
+    "book": "Book appointment",
+    "assistant": "Talk to MediAsistan"
+  },
+  "footer": {
+    "about": "In Ataşehir since 1998, with nine polyclinics, 24/7 emergency care and 250 beds.",
+    "patients": "For patients",
+    "legal": "Legal",
+    "privacyNotice": "KVKK privacy notice",
+    "cookies": "Cookie policy",
+    "patientRights": "Patient rights",
+    "dataLocation": "Your data is stored on servers in Türkiye.",
+    "disclaimer": "MediCare Hastanesi is a fictional demo project, not a real healthcare provider.",
+    "copyright": "© {{year}} MediCare Hastanesi"
+  },
+  "assistant": {
+    "open": "Open MediAsistan",
+    "title": "MediAsistan",
+    "subtitle": "AI-powered patient assistant",
+    "disclaimer": "MediAsistan is an assistant, not a doctor.",
+    "greeting": "Hello! I can help you book an appointment, understand your results and find the right department.",
+    "chips": ["Book appointment", "My results", "Which department should I see?", "Getting here"],
+    "comingSoon": "Chat is switched on in phase 5. Until then, please call our call centre.",
+    "placeholder": "Type your message…",
+    "send": "Send"
+  },
+  "palette": {
+    "title": "Quick search",
+    "description": "Search for a department, doctor or page",
+    "placeholder": "Search departments, doctors or pages…",
+    "empty": "No results.",
+    "open": "Search",
+    "shortcut": "Ctrl K",
+    "groups": {
+      "pages": "Pages",
+      "departments": "Polyclinics",
+      "doctors": "Doctors",
+      "actions": "Actions"
+    },
+    "actions": {
+      "toggleTheme": "Change theme",
+      "call112": "Emergency: call 112"
+    }
+  },
+  "placeholder": {
+    "login": {
+      "title": "Sign in",
+      "body": "Signing in with a T.C. Kimlik No or email, plus SMS verification, comes in phase 2."
+    },
+    "booking": {
+      "title": "Appointments",
+      "body": "The calendar, time-slot picker and SMS reminders come in phase 3."
+    },
+    "legal": {
+      "title": "Legal texts",
+      "body": "The KVKK privacy notice, explicit consent texts, cookie policy and patient rights are published, with version history, in phase 2."
+    },
+    "back": "Back to the home page"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you’re looking for may have moved, or never existed.",
+    "home": "Back to the home page"
+  },
+  "status": {
+    "PENDING": "Pending",
+    "CONFIRMED": "Confirmed",
+    "CHECKED_IN": "Checked in",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled",
+    "NO_SHOW": "No-show"
+  },
+  "design": {
+    "title": "Design system",
+    "intro": "The colours, type sizes and components of the MediCare interface. This page changes with the theme and the language.",
+    "sections": {
+      "colors": "Colours",
+      "type": "Type",
+      "buttons": "Buttons",
+      "statuses": "Status badges",
+      "forms": "Form fields",
+      "cards": "Cards",
+      "overlays": "Dialogs and notifications",
+      "locale": "Turkish formats",
+      "emergency": "Emergency banner"
+    },
+    "colors": {
+      "primary": "Primary (teal)",
+      "primaryStrong": "Primary text",
+      "navy": "Navy",
+      "accent": "Mint accent",
+      "success": "Success",
+      "warning": "Warning",
+      "danger": "Danger",
+      "muted": "Muted"
+    },
+    "type": {
+      "display": "The right doctor for your health",
+      "heading": "Choosing a polyclinic and doctor",
+      "body": "Body text is 16 pixels; the Turkish letters ç, ğ, ı, İ, ö, ş, ü all render.",
+      "small": "Small text, never below 13 pixels."
+    },
+    "buttons": {
+      "primary": "Book appointment",
+      "secondary": "Secondary",
+      "outline": "Outline",
+      "ghost": "Ghost",
+      "destructive": "Cancel",
+      "loading": "Saving"
+    },
+    "forms": {
+      "tckn": "T.C. Kimlik No",
+      "tcknHint": "11 digits; the check digits are verified.",
+      "tcknValid": "Valid number",
+      "tcknInvalid": "Invalid T.C. Kimlik No",
+      "phone": "Mobile phone",
+      "phoneHint": "+90 5XX XXX XX XX",
+      "phoneValid": "Will be saved as {{phone}}",
+      "phoneInvalid": "Enter a valid mobile number",
+      "sms": "SMS reminders",
+      "smsHint": "The day before the appointment"
+    },
+    "cards": {
+      "kpi": "Patients today",
+      "kpiChange": "12% more than yesterday",
+      "glass": "Glass card",
+      "glassBody": "Used on top of colourful backgrounds.",
+      "bento": "Bento card",
+      "bentoBody": "Combined in different sizes on dashboards.",
+      "skeleton": "Loading state"
+    },
+    "overlays": {
+      "dialog": "Open dialog",
+      "dialogTitle": "Confirm this appointment?",
+      "dialogBody": "Prof. Dr. Ayşe Yıldırım, Cardiology, tomorrow at 09:30.",
+      "confirm": "Confirm",
+      "sheet": "Open side panel",
+      "sheetTitle": "Notifications",
+      "sheetBody": "You have no unread notifications.",
+      "toast": "Show notification",
+      "toastText": "Your appointment is saved.",
+      "tooltip": "Tip",
+      "tooltipText": "Also opens with the keyboard",
+      "dropdown": "Menu",
+      "profile": "My profile",
+      "settings": "Settings",
+      "logout": "Sign out",
+      "tabs": ["Upcoming", "Past", "Cancelled"],
+      "tabsBody": [
+        "You have no upcoming appointments.",
+        "No past appointments.",
+        "No cancelled appointments."
+      ]
+    },
+    "locale": {
+      "money": "Amount",
+      "date": "Date",
+      "time": "Time",
+      "longDate": "Long date",
+      "phone": "Phone",
+      "tckn": "Masked T.C. Kimlik No",
+      "sorting": "Turkish sorting",
+      "search": "Turkish search",
+      "searchExample": "searching “isik” matches “IŞIK”"
+    }
+  }
+}

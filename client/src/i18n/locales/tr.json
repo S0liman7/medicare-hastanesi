@@ -1,0 +1,369 @@
+{
+  "brand": {
+    "name": "MediCare Hastanesi",
+    "short": "MediCare",
+    "tagline": "Ataşehir, İstanbul"
+  },
+  "common": {
+    "close": "Kapat",
+    "menu": "Menü",
+    "openMenu": "Menüyü aç",
+    "search": "Ara",
+    "skipToContent": "İçeriğe geç",
+    "loading": "Yükleniyor…",
+    "loadFailed": "Bilgiler yüklenemedi.",
+    "retry": "Tekrar dene",
+    "home": "Ana sayfa",
+    "demo": "Demo",
+    "comingInPhase": "{{phase}}. aşamada geliyor",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "learnMore": "Ayrıntılar"
+  },
+  "nav": {
+    "label": "Ana menü",
+    "polyclinics": "Poliklinikler",
+    "doctors": "Doktorlarımız",
+    "insurers": "Anlaşmalı Kurumlar",
+    "faq": "Sık Sorulanlar",
+    "contact": "Ulaşım",
+    "login": "Giriş Yap",
+    "book": "Randevu Al",
+    "design": "Tasarım sistemi"
+  },
+  "prefs": {
+    "language": "Dil",
+    "theme": "Tema",
+    "light": "Açık",
+    "dark": "Koyu",
+    "system": "Sistem",
+    "toLight": "Açık temaya geç",
+    "toDark": "Koyu temaya geç",
+    "languages": {
+      "tr": "Türkçe",
+      "en": "English",
+      "ar": "العربية"
+    }
+  },
+  "emergency": {
+    "bar": "Acil durumda hemen 112’yi arayın",
+    "call": "112’yi ara",
+    "callCenter": "Çağrı merkezi",
+    "banner": "Acil durumda hemen 112'yi arayın",
+    "bannerBody": "Göğüs ağrısı, nefes darlığı, inme belirtileri, şiddetli kanama ya da kendinize zarar verme düşüncesi varsa beklemeyin."
+  },
+  "hero": {
+    "badge": "SGK ve özel sigortalarla anlaşmalı",
+    "title": "Sağlığınız için doğru hekim, doğru zamanda.",
+    "subtitle": "Online randevu alın, sonuçlarınızı görün, sorularınızı gece gündüz MediAsistan’a sorun. İstanbul Ataşehir’de, SGK ve anlaşmalı özel sigortalarla.",
+    "book": "Randevu Al",
+    "assistant": "MediAsistan ile Konuş",
+    "trust": ["7/24 acil servis", "Sonuçlar e-Nabız’da", "Verileriniz Türkiye’de"],
+    "card": {
+      "label": "Örnek randevu",
+      "doctor": "Prof. Dr. Ayşe Yıldırım",
+      "department": "Kardiyoloji",
+      "when": "Yarın, 09:30",
+      "status": "Onaylandı",
+      "reminder": "SMS hatırlatma 1 gün önce"
+    },
+    "chat": {
+      "user": "Koşarken dizim ağrıyor, hangi bölüme gitmeliyim?",
+      "bot": "Ortopedi polikliniği uygun görünüyor. Size uygun saatleri göstereyim mi?"
+    }
+  },
+  "stats": {
+    "label": "Rakamlarla MediCare",
+    "years": "yıllık deneyim",
+    "polyclinics": "poliklinik",
+    "visits": "yıllık muayene",
+    "beds": "yatak kapasitesi"
+  },
+  "polyclinics": {
+    "title": "Poliklinikler",
+    "subtitle": "Dokuz uzmanlık alanı ve ayrı girişli acil servis. Bölümü seçin, uygun hekimi ve saati birlikte bulalım.",
+    "doctorCount_one": "{{count}} hekim",
+    "doctorCount_other": "{{count}} hekim",
+    "book": "Randevu al",
+    "emergencyBadge": "7/24",
+    "emergencyAction": "112’yi arayın",
+    "notSure": "Hangi bölüme gideceğinizden emin değil misiniz?",
+    "askAssistant": "MediAsistan’a sorun"
+  },
+  "doctors": {
+    "title": "Doktorlarımız",
+    "subtitle": "Deneyimli uzman kadromuzla tanışın. Kartı kaydırın ya da ok tuşlarını kullanın.",
+    "experience_one": "{{count}} yıl deneyim",
+    "experience_other": "{{count}} yıl deneyim",
+    "speaks": "Konuştuğu diller",
+    "book": "Randevu al",
+    "titles": {
+      "DR": "Dr.",
+      "OP_DR": "Op. Dr.",
+      "UZM_DR": "Uzm. Dr.",
+      "DOC_DR": "Doç. Dr.",
+      "PROF_DR": "Prof. Dr."
+    },
+    "languageNames": {
+      "tr": "Türkçe",
+      "en": "İngilizce",
+      "ar": "Arapça",
+      "de": "Almanca"
+    }
+  },
+  "features": {
+    "title": "Hastanede geçen zamanınızı kısaltıyoruz",
+    "subtitle": "Randevudan faturaya kadar her adım tek hesapta.",
+    "items": {
+      "booking": {
+        "title": "Online randevu",
+        "body": "Bölümü ve hekimi seçin, uygun saati ayırtın. Bir gün önce SMS ile hatırlatırız."
+      },
+      "assistant": {
+        "title": "MediAsistan 7/24",
+        "body": "Hangi polikliniğe gitmeniz gerektiğini, randevularınızı ve sonuçlarınızı sohbet ederek öğrenin."
+      },
+      "results": {
+        "title": "Sonuçlar ve e-Reçete",
+        "body": "Tahlil sonuçlarınız ve reçeteleriniz hazır olduğunda hesabınızda ve e-Nabız’da."
+      },
+      "insurance": {
+        "title": "SGK ve özel sigorta",
+        "body": "Provizyon kayıtta alınır; katılım payınızı randevu sırasında görürsünüz."
+      },
+      "privacy": {
+        "title": "KVKK uyumlu",
+        "body": "Sağlık verileriniz şifreli saklanır ve yalnızca Türkiye’deki sunucularda tutulur."
+      },
+      "emergency": {
+        "title": "Ayrı girişli acil",
+        "body": "Yetişkin ve çocuk acil servisi gece gündüz açık, ambulans girişi C Blok’ta."
+      }
+    }
+  },
+  "insurers": {
+    "title": "Anlaşmalı kurumlar",
+    "subtitle": "SGK’lı hastalarımız ve anlaşmalı özel sigorta ile TSS sahipleri için doğrudan provizyon.",
+    "types": {
+      "SGK": "Sosyal güvenlik",
+      "PRIVATE_INSURANCE": "Özel sigorta",
+      "SUPPLEMENTARY": "Tamamlayıcı sağlık sigortası",
+      "SELF_PAY": "Ücretli"
+    },
+    "note": "Sigorta şirketi adları kurgusaldır."
+  },
+  "faq": {
+    "title": "Sık sorulan sorular",
+    "subtitle": "Aradığınızı bulamazsanız MediAsistan’a sorun ya da çağrı merkezimizi arayın.",
+    "items": [
+      {
+        "q": "Nasıl randevu alabilirim?",
+        "a": "Bu sitedeki “Randevu Al” düğmesiyle, MediAsistan’a yazarak ya da çağrı merkezimizi arayarak randevu alabilirsiniz. Randevunuzdan bir gün önce SMS ile hatırlatma gönderilir."
+      },
+      {
+        "q": "SGK ile muayene olabilir miyim, ne kadar öderim?",
+        "a": "Evet, SGK ile anlaşmalıyız. Özel hastanelerde yasal katılım payı ve SGK’nın izin verdiği sınırlar içinde ilave ücret alınır. Ödeyeceğiniz tutarı randevu sırasında görürsünüz."
+      },
+      {
+        "q": "Özel sigortam ya da TSS poliçem geçerli mi?",
+        "a": "Anlaşmalı sigorta şirketlerimiz bu sayfada listelenir. Tamamlayıcı Sağlık Sigortanız varsa SGK ile birlikte kullanılır ve ilave ücretiniz karşılanabilir; kapsam poliçenize göre değişir."
+      },
+      {
+        "q": "Tahlil sonuçlarımı nasıl görürüm?",
+        "a": "Sonuçlarınız hazır olduğunda hesabınıza düşer ve size SMS ile haber verilir. Sonuçlar e-Nabız’a da aktarılır."
+      },
+      {
+        "q": "Ziyaret saatleri nedir?",
+        "a": "Hasta ziyareti her gün 13:00–15:00 ve 18:00–20:00 arasındadır. Yoğun bakım ziyareti 14:00–14:30 arasındadır."
+      },
+      {
+        "q": "MediAsistan doktorun yerini tutar mı?",
+        "a": "Hayır. MediAsistan bir yardımcıdır, doktor değildir. Teşhis koymaz ve ilaç önermez; hangi polikliniğe gitmeniz gerektiği ve randevu işlemleri konusunda yardımcı olur. Acil durumda hemen 112’yi arayın."
+      }
+    ]
+  },
+  "location": {
+    "title": "Ulaşım ve iletişim",
+    "subtitle": "Kozyatağı metrosuna 10 dakika yürüme mesafesindeyiz.",
+    "address": "Adres",
+    "hours": "Poliklinik saatleri",
+    "visiting": "Ziyaret saatleri",
+    "parking": "Otopark",
+    "transport": "Toplu taşıma",
+    "phone": "Telefon",
+    "email": "E-posta",
+    "loadMap": "Haritayı yükle",
+    "mapConsent": "Harita OpenStreetMap’ten yüklenir; bu sırada IP adresiniz OpenStreetMap’e iletilir.",
+    "mapTitle": "MediCare Hastanesi konumu, OpenStreetMap",
+    "directions": "Yol tarifi al",
+    "mapAlt": "Hastanenin Ataşehir’deki konumunu gösteren şematik harita"
+  },
+  "cta": {
+    "title": "Randevunuzu bugün alın",
+    "subtitle": "İki dakikada uygun hekimi ve saati bulun ya da MediAsistan’a hangi bölüme gitmeniz gerektiğini sorun.",
+    "book": "Randevu Al",
+    "assistant": "MediAsistan ile Konuş"
+  },
+  "footer": {
+    "about": "Ataşehir’de 1998’den beri; dokuz poliklinik, 7/24 acil servis ve 250 yatak.",
+    "patients": "Hastalar için",
+    "legal": "Yasal",
+    "privacyNotice": "KVKK Aydınlatma Metni",
+    "cookies": "Çerez Politikası",
+    "patientRights": "Hasta Hakları",
+    "dataLocation": "Verileriniz Türkiye’deki sunucularda saklanır.",
+    "disclaimer": "MediCare Hastanesi kurgusal bir demo projesidir; gerçek bir sağlık kuruluşu değildir.",
+    "copyright": "© {{year}} MediCare Hastanesi"
+  },
+  "assistant": {
+    "open": "MediAsistan’ı aç",
+    "title": "MediAsistan",
+    "subtitle": "Yapay zekâ destekli hasta asistanı",
+    "disclaimer": "MediAsistan bir yardımcıdır, doktor değildir.",
+    "greeting": "Merhaba! Randevu almanıza, sonuçlarınızı anlamanıza ve hangi bölüme gitmeniz gerektiğini bulmanıza yardım edebilirim.",
+    "chips": ["Randevu al", "Sonuçlarım", "Hangi bölüme gitmeliyim?", "Ulaşım"],
+    "comingSoon": "Sohbet 5. aşamada etkinleşecek. Şimdilik çağrı merkezimizi arayabilirsiniz.",
+    "placeholder": "Mesajınızı yazın…",
+    "send": "Gönder"
+  },
+  "palette": {
+    "title": "Hızlı arama",
+    "description": "Bölüm, doktor veya sayfa arayın",
+    "placeholder": "Bölüm, doktor veya sayfa arayın…",
+    "empty": "Sonuç bulunamadı.",
+    "open": "Ara",
+    "shortcut": "Ctrl K",
+    "groups": {
+      "pages": "Sayfalar",
+      "departments": "Poliklinikler",
+      "doctors": "Doktorlar",
+      "actions": "İşlemler"
+    },
+    "actions": {
+      "toggleTheme": "Temayı değiştir",
+      "call112": "Acil: 112’yi ara"
+    }
+  },
+  "placeholder": {
+    "login": {
+      "title": "Giriş",
+      "body": "T.C. Kimlik No veya e-posta ile giriş ve SMS doğrulaması 2. aşamada geliyor."
+    },
+    "booking": {
+      "title": "Randevu",
+      "body": "Takvim, saat seçimi ve SMS hatırlatma 3. aşamada geliyor."
+    },
+    "legal": {
+      "title": "Yasal metinler",
+      "body": "KVKK Aydınlatma Metni, açık rıza metinleri, çerez politikası ve hasta hakları 2. aşamada sürümlü olarak yayımlanacak."
+    },
+    "back": "Ana sayfaya dön"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Aradığınız sayfa taşınmış ya da hiç olmamış olabilir.",
+    "home": "Ana sayfaya dön"
+  },
+  "status": {
+    "PENDING": "Beklemede",
+    "CONFIRMED": "Onaylandı",
+    "CHECKED_IN": "Geldi",
+    "COMPLETED": "Tamamlandı",
+    "CANCELLED": "İptal",
+    "NO_SHOW": "Gelmedi"
+  },
+  "design": {
+    "title": "Tasarım sistemi",
+    "intro": "MediCare arayüzünün renkleri, yazı ölçüleri ve bileşenleri. Tema ve dil değiştirildiğinde bu sayfa da değişir.",
+    "sections": {
+      "colors": "Renkler",
+      "type": "Yazı",
+      "buttons": "Düğmeler",
+      "statuses": "Durum rozetleri",
+      "forms": "Form alanları",
+      "cards": "Kartlar",
+      "overlays": "Pencereler ve bildirimler",
+      "locale": "Türkiye biçimleri",
+      "emergency": "Acil uyarısı"
+    },
+    "colors": {
+      "primary": "Birincil (teal)",
+      "primaryStrong": "Birincil metin",
+      "navy": "Lacivert",
+      "accent": "Mint vurgu",
+      "success": "Başarılı",
+      "warning": "Uyarı",
+      "danger": "Tehlike",
+      "muted": "Sessiz"
+    },
+    "type": {
+      "display": "Sağlığınız için doğru hekim",
+      "heading": "Poliklinik ve hekim seçimi",
+      "body": "Gövde metni 16 piksel; Türkçe karakterler ç, ğ, ı, İ, ö, ş, ü eksiksiz görünür.",
+      "small": "Küçük metin, en az 13 piksel."
+    },
+    "buttons": {
+      "primary": "Randevu Al",
+      "secondary": "İkincil",
+      "outline": "Çerçeveli",
+      "ghost": "Sade",
+      "destructive": "İptal et",
+      "loading": "Kaydediliyor"
+    },
+    "forms": {
+      "tckn": "T.C. Kimlik No",
+      "tcknHint": "11 haneli; denetim haneleri doğrulanır.",
+      "tcknValid": "Geçerli numara",
+      "tcknInvalid": "Geçersiz T.C. Kimlik No",
+      "phone": "Cep telefonu",
+      "phoneHint": "+90 5XX XXX XX XX",
+      "phoneValid": "Kaydedilecek: {{phone}}",
+      "phoneInvalid": "Geçerli bir cep telefonu girin",
+      "sms": "SMS hatırlatmaları",
+      "smsHint": "Randevudan bir gün önce"
+    },
+    "cards": {
+      "kpi": "Bugünkü hasta",
+      "kpiChange": "Dünden %12 fazla",
+      "glass": "Cam kart",
+      "glassBody": "Renkli zeminlerin üstünde kullanılır.",
+      "bento": "Bento kart",
+      "bentoBody": "Panolarda farklı boyutlarda bir araya gelir.",
+      "skeleton": "Yükleniyor görünümü"
+    },
+    "overlays": {
+      "dialog": "Pencere aç",
+      "dialogTitle": "Randevuyu onaylıyor musunuz?",
+      "dialogBody": "Prof. Dr. Ayşe Yıldırım, Kardiyoloji, yarın 09:30.",
+      "confirm": "Onayla",
+      "sheet": "Yan panel aç",
+      "sheetTitle": "Bildirimler",
+      "sheetBody": "Okunmamış bildiriminiz yok.",
+      "toast": "Bildirim göster",
+      "toastText": "Randevunuz kaydedildi.",
+      "tooltip": "İpucu",
+      "tooltipText": "Klavye ile de açılır",
+      "dropdown": "Menü",
+      "profile": "Profilim",
+      "settings": "Ayarlar",
+      "logout": "Çıkış",
+      "tabs": ["Yaklaşan", "Geçmiş", "İptal edilen"],
+      "tabsBody": [
+        "Yaklaşan randevunuz yok.",
+        "Geçmiş randevu bulunmuyor.",
+        "İptal edilen randevu yok."
+      ]
+    },
+    "locale": {
+      "money": "Tutar",
+      "date": "Tarih",
+      "time": "Saat",
+      "longDate": "Uzun tarih",
+      "phone": "Telefon",
+      "tckn": "Maskeli T.C. Kimlik No",
+      "sorting": "Türkçe sıralama",
+      "search": "Türkçe arama",
+      "searchExample": "“isik” araması “IŞIK” ile eşleşir"
+    }
+  }
+}

@@ -1,0 +1,1971 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>MediCare HMS Blueprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical review the owner signs off
+   IDEA the hospital's own record sheet: the patient's path through the data, drawn in the product's colours
+   PICTURE the data map: Patient → Appointment → Encounter → Invoice, with doctors, insurance, assistant, orders and beds around it
+   COLOUR white / deep navy ground, navy ink #0B1F3A, teal #0EA5A4 leading, mint fields, amber only on "your call"
+   TYPE Plus Jakarta Sans 800 + Plus Jakarta Sans, JetBrains Mono for code
+   LAYOUT navy band with title, ask and figures; full-width map; decisions table; two-column tree; model cards grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081321);--ink:light-dark(#0b1f3a,#e3edf5);--soft:light-dark(#4a5d75,#9fb3c6);--line:light-dark(#d9e3ea,#1f3348);--teal:light-dark(#0b8f8e,#2fd0cf);--mint:light-dark(#e6f8f5,#0d2a31);--panel:light-dark(#f5f8fa,#0d1c2e);--navy:#0b1f3a;--amber:light-dark(#9a5b00,#ffc266);--amberbg:light-dark(#fff4e0,#2b2010)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--navy);color:#eaf4f8;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+.hero p{margin:0;max-width:62ch;color:#c4d6e2;font-size:17px}
+.hero p b{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#1d3a5c;border-radius:14px;overflow:hidden}
+.figs div{background:#0f2847;padding:14px 16px}
+.figs strong{display:block;font-size:30px;line-height:1.1;color:#5eead4;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:#a9c0d2}
+.figs .ok{grid-column:1/-1}
+.figs .ok strong{font-size:17px;line-height:1.35;padding-top:6px}
+h2{font-size:28px;line-height:1.15;letter-spacing:-.015em;margin:0 0 6px}
+.lede{color:var(--soft);margin:0 0 22px;max-width:75ch}
+.scroll{overflow-x:auto}
+.map{background:var(--mint)}
+figure{margin:0}
+.mapsvg{display:block;width:100%;min-width:1000px;height:auto;color:var(--ink)}
+figcaption{color:var(--soft);font-size:14px;margin-top:12px;max-width:90ch}
+.hint{display:none;font-size:14px;color:var(--soft);margin:0 0 8px}
+@media(max-width:1060px){.hint{display:block}}
+.cross{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin-top:18px}
+.cross div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.cross b{display:block;font-size:15px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:12px 12px;border-bottom:1px solid var(--line);font-size:15px}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.dec td:first-child{font-weight:700;width:11em}
+.dec td:nth-child(2){min-width:16em}
+.alt{color:var(--soft)}
+.call{display:inline-block;background:var(--amberbg);color:var(--amber);font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px}
+.trees{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+pre{font:13px/1.6 "JetBrains Mono",ui-monospace,monospace;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0;overflow-x:auto}
+pre .c{color:var(--soft)}
+pre .d{color:var(--teal);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+input[type=search]{font:16px "Plus Jakarta Sans",sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(100%,24em)}
+button{font:600 15px "Plus Jakarta Sans",sans-serif;padding:10px 16px;border-radius:10px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer;min-height:44px}
+button:hover{background:var(--mint)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.count{color:var(--soft);font-size:14px}
+.sec{margin-top:30px}
+.sec h3{font-size:21px;margin:0 0 4px;letter-spacing:-.01em}
+.sec .note{color:var(--soft);font-size:14px;margin:0 0 12px;max-width:90ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;align-items:start}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.card h4{margin:0;font-size:17px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h4 small{font-weight:500;color:var(--soft);font-size:13px;white-space:nowrap}
+.card p{margin:4px 0 8px;font-size:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:13px;border-radius:999px;padding:1px 9px;background:var(--mint);color:var(--teal);font-weight:600}
+.chip.in{background:var(--panel);color:var(--soft);font-weight:500}
+details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--teal);margin-top:8px}
+.cols td,.cols th{padding:5px 6px;font-size:13px}
+.cols td:first-child{font-family:"JetBrains Mono",monospace;font-size:12.5px;overflow-wrap:anywhere}
+.cols td:nth-child(2){white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;border-radius:5px;padding:0 5px;margin-right:4px;background:var(--panel);color:var(--soft)}
+.tag.enc{background:var(--amberbg);color:var(--amber)}
+.tag.key{background:var(--mint);color:var(--teal)}
+.enums{font-size:13.5px;color:var(--soft);margin-top:10px}
+.enums div{margin:3px 0}
+.enums b{color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.raw pre{max-height:640px}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.trees{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;width:auto!important}.stack td::before{content:attr(data-l);display:block;color:var(--soft);font-size:13px}.stack td:first-child::before{content:none}.dec td:nth-child(2){min-width:0}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>MediCare Hastanesi: folder structure and database schema</h1>
+      <p>No app code yet. Approve this layout and schema, or tell me what to change. <b>Seven decisions below are ones I made for you</b>, and two of them change the spec. After you approve, Phase 1 starts: project setup, design system, TR/EN/AR and the landing page.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+
+<section class="band map">
+  <div class="wrap">
+    <h2>One patient's path through the data</h2>
+    <p class="lede">The teal line is the main flow. Everything else hangs off one of its four records.</p>
+    <figure>
+      <p class="hint">Scroll sideways to see the whole map.</p>
+      <div class="scroll">
+      <svg class="mapsvg" viewBox="0 0 1100 450" role="img" aria-label="Patient books an Appointment, which opens an Encounter, which is billed on an Invoice. Doctor schedules supply the free slots, MediAsistan books only after the user confirms, insurance splits the invoice, encounters create diagnoses, prescriptions and lab orders, lab items are billed, patients are admitted to beds and the pharmacy dispenses to admissions.">
+        <defs>
+          <marker id="aT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0EA5A4"/></marker>
+          <marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".55"/></marker>
+        </defs>
+        <g font-family="Plus Jakarta Sans, sans-serif" fill="currentColor">
+          <!-- links: muted -->
+          <g stroke="currentColor" stroke-opacity=".45" stroke-width="1.6" fill="none" marker-end="url(#aM)">
+            <path d="M420 104V198"/>
+            <path d="M232 92L344 198"/>
+            <path d="M980 104V198"/>
+            <path d="M130 268V362"/>
+            <path d="M318 399H238"/>
+            <path d="M710 268V362"/>
+            <path d="M780 268L900 364"/>
+            <path d="M980 366V272"/>
+          </g>
+          <!-- main flow: teal -->
+          <g stroke="#0EA5A4" stroke-width="3.2" fill="none" marker-end="url(#aT)">
+            <path d="M232 235H312"/>
+            <path d="M522 235H602"/>
+            <path d="M812 235H872"/>
+          </g>
+          <g font-size="12.5" fill="currentColor" fill-opacity=".8" paint-order="stroke" stroke="var(--mint)" stroke-width="5">
+            <text x="432" y="146">free slots: schedule − leave</text>
+            <text x="432" y="162">− holidays − booked</text>
+            <text x="276" y="146" text-anchor="end">books only after</text>
+            <text x="276" y="162" text-anchor="end">the user confirms</text>
+            <text x="992" y="146">kurum / hasta</text>
+            <text x="992" y="162">payı split</text>
+            <text x="142" y="318">admitted (yatış)</text>
+            <text x="278" y="390" text-anchor="middle">dispensed to</text>
+            <text x="700" y="318" text-anchor="end">records</text>
+            <text x="866" y="326">orders</text>
+            <text x="992" y="322">billed per test</text>
+          </g>
+          <g font-size="13" font-weight="700" fill="#0b8f8e" text-anchor="middle" paint-order="stroke" stroke="var(--mint)" stroke-width="5">
+            <text x="272" y="226">books</text>
+            <text x="562" y="226">opens at</text>
+            <text x="562" y="256">check-in</text>
+            <text x="842" y="226">billed</text>
+          </g>
+          <!-- nodes -->
+          <g id="nodes"></g>
+        </g>
+      </svg>
+      </div>
+      <figcaption>The four main records have a teal outline; each box lists the tables that travel with it. Text in clinical tables (notes, vitals, lab values, allergies, chat) is encrypted; codes, flags and statuses stay readable, so lists and analytics work without decrypting.</figcaption>
+    </figure>
+    <div class="cross">
+      <div><b>Login and sessions</b>User · RefreshToken · OtpChallenge. Login with T.C. Kimlik No or e-mail, then an SMS code.</div>
+      <div><b>KVKK</b>LegalDocument · ConsentRecord · DataSubjectRequest. Versioned texts, separate consents, 30-day request deadline.</div>
+      <div><b>Audit</b>AuditLog records every view and edit of patient data. Append-only; patients can see who opened their record.</div>
+      <div><b>Messages and outside systems</b>Notification → SMS / e-mail delivery. IntegrationLog for mock e-Nabız, MHRS, MEDULA, e-Reçete, ITS.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Decisions I made for you</h2>
+    <p class="lede">The rows marked <span class="call">changes the spec</span> go against what the brief says. Say "keep the spec" on any row and I'll switch to the other option.</p>
+    <div class="scroll">
+    <table class="dec stack">
+      <thead><tr><th>Topic</th><th>What I chose</th><th>Why</th><th>Other option</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Topic">Front-end versions <span class="call">changes the spec</span></td><td data-l="Chose">React 19, React Router 8, Tailwind 4, Vite 8, <code>motion</code> (Framer Motion's current package)</td><td data-l="Why">shadcn/ui's current components are written for React 19 and Tailwind 4. Router 8 keeps the v6 style (<code>createBrowserRouter</code>, <code>Link</code>, <code>Outlet</code>). Syria Bank runs the same set.</td><td data-l="Other" class="alt">Pin React 18.3 and Router 6.30 as written</td></tr>
+        <tr><td data-l="Topic">Back-end versions</td><td data-l="Chose">Express 5, Prisma 7.10, TypeScript 6.0, Vitest + Supertest, pnpm workspaces</td><td data-l="Why">Prisma 8 is still a release candidate. typescript-eslint does not support TypeScript 7 yet. Vitest covers the client and the server, so there's one test runner.</td><td data-l="Other" class="alt">Jest on the server</td></tr>
+        <tr><td data-l="Topic">Database on this PC</td><td data-l="Chose">PostgreSQL 17 installed with winget, for development</td><td data-l="Why">This PC has neither PostgreSQL nor Docker. Docker Desktop is heavy on 8 GB of RAM. The signed installer should pass Smart App Control. <code>docker-compose.yml</code> is still delivered.</td><td data-l="Other" class="alt">Install Docker Desktop and use only Compose</td></tr>
+        <tr><td data-l="Topic">What gets encrypted</td><td data-l="Chose">AES-256-GCM in the app: identity numbers, clinical text, lab values, files, chat</td><td data-l="Why">Search, lists and analytics keep working without decrypting. Disk encryption on the server in Türkiye covers everything else (noted in the README).</td><td data-l="Other" class="alt">Encrypt every clinical column</td></tr>
+        <tr><td data-l="Topic">Roles</td><td data-l="Chose">The four roles in the spec. Doctors enter lab results; admins manage pharmacy stock.</td><td data-l="Why">The spec has no lab or pharmacy role. Permissions are strings like <code>lab:result:write</code>, so adding a role later is a one-line change.</td><td data-l="Other" class="alt">Add Lab Technician and Pharmacist roles now</td></tr>
+        <tr><td data-l="Topic">Seed data <span class="call">changes the spec</span></td><td data-l="Chose">10 departments (9 polyclinics + Acil), 10 doctors, 30 patients, all 81 provinces with their districts, holidays 2026–2028, about 400 ICD-10 codes</td><td data-l="Why">The spec lists 10 departments but asks for 8 polyclinics, so I seed every listed one. Insurers are made-up names with monogram logos, because real company logos aren't ours to use. SGK appears as text only.</td><td data-l="Other" class="alt">Exactly 8 polyclinics</td></tr>
+        <tr><td data-l="Topic">MediAsistan</td><td data-l="Chose">Claude API with the tool loop on our server, <code>claude-sonnet-5-5</code>, streamed to the chat UI</td><td data-l="Why">The tools must act as the logged-in user against our database, and chats (health data) stay in our database in Türkiye. Booking and cancelling run only from a confirm card. A server-side emergency check runs before the model. Refusal fallback is on.</td><td data-l="Other" class="alt">Anthropic Managed Agents (hosted loop that keeps session history on Anthropic's side)</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Folder structure</h2>
+    <p class="lede"><code>/client</code> and <code>/server</code> as asked, plus a small <code>/shared</code> package, so the T.C. Kimlik checksum, phone and ₺ formatting and the Zod form rules are written once and used on both sides.</p>
+    <div class="trees">
+<pre><span class="d">medicare-hastanesi/</span>
+├── <span class="d">client/</span>                 <span class="c">React + Vite + TS</span>
+│   ├── public/             <span class="c">favicon, insurer monograms</span>
+│   ├── src/
+│   │   ├── app/            <span class="c">router, providers, guards</span>
+│   │   ├── components/
+│   │   │   ├── ui/         <span class="c">shadcn/ui primitives</span>
+│   │   │   ├── layout/     <span class="c">sidebar, top bar, ⌘K</span>
+│   │   │   └── common/     <span class="c">KpiCard, Money, MaskedId</span>
+│   │   ├── features/       <span class="c">pages + api + hooks</span>
+│   │   │   ├── landing/    <span class="c">hero, polyclinics, FAQ</span>
+│   │   │   ├── auth/       <span class="c">TCKN login, OTP, KVKK</span>
+│   │   │   ├── patients/   doctors/
+│   │   │   ├── appointments/  records/
+│   │   │   ├── prescriptions/  lab/
+│   │   │   ├── pharmacy/  beds/  billing/
+│   │   │   ├── notifications/
+│   │   │   ├── assistant/  <span class="c">chat, 112 banner, voice</span>
+│   │   │   ├── admin/      <span class="c">analytics, staff, KDV</span>
+│   │   │   └── privacy/    <span class="c">consents, my-data</span>
+│   │   ├── i18n/locales/   <span class="c">tr.json en.json ar.json</span>
+│   │   ├── lib/            <span class="c">api, socket, format, trCompare</span>
+│   │   └── styles/         <span class="c">tokens.css light + dark</span>
+│   ├── e2e/                <span class="c">Playwright + axe</span>
+│   └── Dockerfile  nginx.conf
+├── <span class="d">shared/src/</span>             <span class="c">tckn, phone, money, dates,</span>
+│                           <span class="c">zod schemas, permissions</span>
+├── <span class="d">docs/</span>                   <span class="c">PLAN, API (OpenAPI), KVKK</span>
+├── docker-compose.yml      <span class="c">postgres + server + client</span>
+├── .env.example  eslint.config.js
+└── README.md  README.tr.md</pre>
+<pre><span class="d">server/</span>                     <span class="c">Express + TS</span>
+├── prisma/
+│   ├── schema.prisma       <span class="c">← the schema below</span>
+│   ├── migrations/         <span class="c">+ SQL: partial indexes,</span>
+│   │                       <span class="c">  triggers, sequences</span>
+│   └── seed/               <span class="c">index.ts + data/: names,</span>
+│                           <span class="c">  provinces, holidays,</span>
+│                           <span class="c">  icd10, medicines, lab</span>
+├── src/
+│   ├── app.ts  server.ts   <span class="c">HTTP + Socket.io</span>
+│   ├── config/env.ts       <span class="c">Zod-checked env</span>
+│   ├── db/                 <span class="c">Prisma + encryption ext.</span>
+│   ├── middleware/         <span class="c">jwt, rbac, rate-limit,</span>
+│   │                       <span class="c">  validate, audit, errors</span>
+│   ├── modules/            <span class="c">routes · service · schemas</span>
+│   │   ├── auth/  patients/  doctors/
+│   │   ├── appointments/  records/
+│   │   ├── prescriptions/  lab/  pharmacy/
+│   │   ├── beds/  billing/  insurance/
+│   │   ├── notifications/  analytics/
+│   │   └── privacy/  audit/  locations/
+│   ├── assistant/          <span class="c">Claude client, prompt,</span>
+│   │   │                   <span class="c">  emergency check, SSE</span>
+│   │   └── tools/          <span class="c">find_doctor, book_…,</span>
+│   │                       <span class="c">  symptom_triage (8 tools)</span>
+│   ├── integrations/       <span class="c">interface + mock each:</span>
+│   │                       <span class="c">  sms (Netgsm-style), email,</span>
+│   │                       <span class="c">  enabiz, mhrs, medula,</span>
+│   │                       <span class="c">  erecete, its</span>
+│   ├── realtime/           <span class="c">socket auth, rooms</span>
+│   ├── security/           <span class="c">AES-GCM, HMAC, bcrypt</span>
+│   └── jobs/               <span class="c">SMS reminders, low stock,</span>
+│                           <span class="c">  KVKK deadlines</span>
+├── test/                   <span class="c">Vitest + Supertest</span>
+└── prisma.config.ts  Dockerfile</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The schema, table by table</h2>
+    <p class="lede">Generated from the exact <code>schema.prisma</code> file. Chips show the tables each one points to. Open a card to see its columns: <span class="tag enc">encrypted</span> marks ciphertext columns, <span class="tag key">key</span> marks ids and unique values.</p>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Find a table or column, e.g. tckn, kdv" aria-label="Find a table or column">
+      <button type="button" id="all">Open all cards</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="schema"></div>
+    <details class="raw sec">
+      <summary id="rawsum">The full schema.prisma file</summary>
+      <pre id="rawpre"></pre>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">Draft of 2 December 2026. Prisma 7.10.1 reports the schema valid and generates the SQL for it. File: <code>C:\Dev\medicare-hastanesi\server\prisma\schema.prisma</code></div>
+</footer>
+
+<script type="text/plain" id="raw">
+// ─────────────────────────────────────────────────────────────────────────────
+// MediCare Hastanesi: database schema (DRAFT for approval, 2026-12-02)
+// PostgreSQL 17 · Prisma ORM 7
+//
+// Conventions
+//   ids        UUIDv7 (time-ordered) in native uuid columns; logs use bigint
+//   money      integer kuruş: 1.250,00 ₺ is stored as 125000 (never floats)
+//   time       stored in UTC; the app shows Europe/Istanbul (DD.MM.YYYY, 24 h)
+//   *Enc       AES-256-GCM ciphertext written and read by the Prisma
+//              encryption extension (identity numbers + clinical free text)
+//   *Hash      HMAC-SHA256 "blind index" of an encrypted value, for exact
+//              lookups such as login with T.C. Kimlik No
+//   *Masked    display copy, e.g. "123******45", so lists never decrypt
+//   searchKey  tr-TR lower-cased, diacritic-folded copy of a name, so search
+//              treats I/ı/İ/i and ç/ş/ğ/ö/ü correctly
+//   Json name  LocalizedText = { "tr": "...", "en": "...", "ar": "..." }
+//
+// Added later in SQL migrations (Prisma cannot express them):
+//   • partial unique index: one active appointment per doctor + start time
+//   • partial unique index: one active admission per bed
+//   • pg_trgm indexes on searchKey columns
+//   • trigger that makes AuditLog and ConsentRecord append-only
+//   • sequences for invoiceNo / patientNo / protocol numbers
+// ─────────────────────────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ═════════════════════════════ 1. Identity & access ═════════════════════════
+
+enum Role {
+  PATIENT // Hasta
+  DOCTOR // Doktor
+  RECEPTIONIST // Sekreter / Danışma
+  ADMIN // Yönetici
+}
+
+enum UserStatus {
+  PENDING_VERIFICATION // phone OTP not confirmed yet
+  ACTIVE
+  LOCKED
+  DISABLED
+  ANONYMIZED // KVKK deletion carried out
+}
+
+enum Locale {
+  tr
+  en
+  ar
+}
+
+/// Login account. Person data lives on Patient or Employee.
+/// Login with T.C. Kimlik No looks up Patient/Employee.nationalIdHash.
+model User {
+  id                String     @id @default(uuid(7)) @db.Uuid
+  role              Role
+  status            UserStatus @default(PENDING_VERIFICATION)
+  email             String?    @unique /// stored lower-cased
+  phone             String?    @unique /// E.164, e.g. +905321234567
+  phoneVerifiedAt   DateTime?
+  emailVerifiedAt   DateTime?
+  passwordHash      String /// bcrypt, cost 12
+  passwordChangedAt DateTime?
+  locale            Locale     @default(tr)
+  failedLoginCount  Int        @default(0)
+  lockedUntil       DateTime?
+  lastLoginAt       DateTime?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  patient       Patient?
+  employee      Employee?
+  refreshTokens RefreshToken[]
+  otpChallenges OtpChallenge[]
+  notifications Notification[]
+  conversations ChatConversation[]
+
+  // actor back-relations
+  appointmentsCreated   Appointment[]        @relation("AppointmentCreatedBy")
+  appointmentsCancelled Appointment[]        @relation("AppointmentCancelledBy")
+  attachmentsUploaded   Attachment[]         @relation("AttachmentUploadedBy")
+  labResultsEntered     LabOrderItem[]       @relation("LabResultEnteredBy")
+  labResultsVerified    LabOrderItem[]       @relation("LabResultVerifiedBy")
+  stockMovements        StockMovement[]      @relation("StockMovementBy")
+  invoicesIssued        Invoice[]            @relation("InvoiceIssuedBy")
+  paymentsReceived      Payment[]            @relation("PaymentReceivedBy")
+  consentsRecorded      ConsentRecord[]      @relation("ConsentRecordedBy")
+  dataRequestsHandled   DataSubjectRequest[] @relation("DataRequestHandledBy")
+  auditEntries          AuditLog[]           @relation("AuditActor")
+}
+
+/// Refresh tokens with rotation. Reusing an old token revokes the whole family.
+model RefreshToken {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  userId       String    @db.Uuid
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  familyId     String    @db.Uuid
+  tokenHash    String    @unique /// SHA-256; the token itself only lives in an httpOnly cookie
+  replacedById String?   @db.Uuid
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime  @default(now())
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+enum OtpPurpose {
+  LOGIN
+  REGISTER
+  PASSWORD_RESET
+  PHONE_CHANGE
+}
+
+enum OtpChannel {
+  SMS
+  EMAIL
+}
+
+/// 6-digit SMS (or e-mail) codes. Only a hash is stored.
+model OtpChallenge {
+  id                String     @id @default(uuid(7)) @db.Uuid
+  userId            String     @db.Uuid
+  user              User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose           OtpPurpose
+  channel           OtpChannel @default(SMS)
+  destinationMasked String /// "+90 532 *** ** 67"
+  codeHash          String
+  attempts          Int        @default(0)
+  maxAttempts       Int        @default(5)
+  expiresAt         DateTime /// 3 minutes after creation
+  consumedAt        DateTime?
+  ipAddress         String?
+  createdAt         DateTime   @default(now())
+
+  @@index([userId, purpose, createdAt])
+}
+
+// ═════════════════════════════ 2. KVKK & audit ══════════════════════════════
+
+enum LegalDocumentType {
+  PRIVACY_NOTICE // KVKK Aydınlatma Metni
+  HEALTH_DATA_CONSENT // Açık Rıza: sağlık verisi işleme
+  MARKETING_CONSENT // Ticari elektronik ileti onayı (SMS / e-posta)
+  TERMS_OF_USE
+  COOKIE_POLICY
+}
+
+/// Versioned legal texts, one row per language.
+model LegalDocument {
+  id          String            @id @default(uuid(7)) @db.Uuid
+  type        LegalDocumentType
+  version     String /// "2026.1"
+  locale      Locale
+  title       String
+  body        String /// Markdown
+  publishedAt DateTime
+  consents    ConsentRecord[]
+
+  @@unique([type, version, locale])
+}
+
+enum ConsentType {
+  PRIVACY_NOTICE_ACK // "read and understood": required, not a consent under KVKK
+  HEALTH_DATA // explicit consent to process health data (KVKK art. 6)
+  SMS_MARKETING
+  EMAIL_MARKETING
+}
+
+enum ConsentChannel {
+  WEB
+  RECEPTION
+  ASSISTANT
+}
+
+/// Append-only. A changed choice inserts a new row;
+/// the current state is the latest row per (patientId, type).
+model ConsentRecord {
+  id           String         @id @default(uuid(7)) @db.Uuid
+  patientId    String         @db.Uuid
+  patient      Patient        @relation(fields: [patientId], references: [id])
+  type         ConsentType
+  granted      Boolean
+  documentId   String         @db.Uuid /// the exact text version shown
+  document     LegalDocument  @relation(fields: [documentId], references: [id])
+  channel      ConsentChannel
+  recordedById String?        @db.Uuid /// receptionist, when given at the desk
+  recordedBy   User?          @relation("ConsentRecordedBy", fields: [recordedById], references: [id])
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime       @default(now())
+
+  @@index([patientId, type, createdAt])
+}
+
+enum DataRequestType {
+  ACCESS_EXPORT // download my data
+  DELETION
+  RECTIFICATION
+  OBJECTION
+}
+
+enum DataRequestStatus {
+  RECEIVED
+  IN_REVIEW
+  COMPLETED
+  PARTIALLY_COMPLETED // e.g. account deleted, medical records kept for the legal retention period
+  REJECTED
+}
+
+/// KVKK art. 11 requests; the law gives 30 days to answer (art. 13).
+model DataSubjectRequest {
+  id            String            @id @default(uuid(7)) @db.Uuid
+  patientId     String            @db.Uuid
+  patient       Patient           @relation(fields: [patientId], references: [id])
+  type          DataRequestType
+  status        DataRequestStatus @default(RECEIVED)
+  details       String?
+  requestedAt   DateTime          @default(now())
+  dueAt         DateTime /// requestedAt + 30 days
+  completedAt   DateTime?
+  handledById   String?           @db.Uuid
+  handledBy     User?             @relation("DataRequestHandledBy", fields: [handledById], references: [id])
+  responseNote  String?
+  exportFileKey String? /// encrypted ZIP in storage, expires after download
+
+  @@index([status, dueAt])
+}
+
+enum AuditAction {
+  VIEW
+  CREATE
+  UPDATE
+  DELETE
+  EXPORT
+  PRINT
+  LOGIN
+  LOGIN_FAILED
+  LOGOUT
+  CONSENT_CHANGE
+  AI_TOOL_CALL
+}
+
+/// Who viewed or changed what. Append-only (trigger). Never stores
+/// values of encrypted fields, only field names.
+model AuditLog {
+  id         BigInt      @id @default(autoincrement())
+  createdAt  DateTime    @default(now())
+  actorId    String?     @db.Uuid
+  actor      User?       @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  actorRole  Role?
+  action     AuditAction
+  entityType String /// "Encounter", "LabOrder", ...
+  entityId   String?
+  patientId  String?     @db.Uuid /// whose data; no FK so the log survives anonymisation
+  requestId  String?
+  ipAddress  String?
+  userAgent  String?
+  metadata   Json? /// changed field names, tool name, reason
+
+  @@index([patientId, createdAt])
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId])
+}
+
+// ═════════════════════════════ 3. Reference data ════════════════════════════
+
+/// 81 provinces; id is the plate code (34 = İstanbul).
+model Province {
+  id        Int        @id
+  name      String     @unique
+  districts District[]
+  patients  Patient[]
+}
+
+model District {
+  id         Int       @id @default(autoincrement())
+  provinceId Int
+  province   Province  @relation(fields: [provinceId], references: [id])
+  name       String
+  patients   Patient[]
+
+  @@unique([provinceId, name])
+}
+
+enum HolidayKind {
+  NATIONAL // 1 Ocak, 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos, 29 Ekim
+  RELIGIOUS // Ramazan Bayramı, Kurban Bayramı
+}
+
+/// Days that block appointment slots automatically.
+model Holiday {
+  id      String      @id @default(uuid(7)) @db.Uuid
+  date    DateTime    @unique @db.Date
+  name    Json /// LocalizedText, e.g. "Kurban Bayramı 2. Gün"
+  kind    HolidayKind
+  halfDay Boolean     @default(false) /// arife: closed from 13:00
+}
+
+/// Key/value settings the admin can change (slot length, invoice prefix, ...).
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+/// KDV rates, configurable with validity dates.
+model TaxRate {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  code      String /// HEALTH_SERVICE, MEDICINE, STANDARD
+  rateBp    Int /// basis points: 1000 = %10, 2000 = %20
+  validFrom DateTime  @db.Date
+  validTo   DateTime? @db.Date
+
+  @@unique([code, validFrom])
+}
+
+enum InfoTopic {
+  OPENING_HOURS
+  ADDRESS
+  TRANSPORT
+  PARKING
+  VISITING_HOURS
+  CONTRACTED_INSURERS
+  CONTACT
+  EMERGENCY
+}
+
+/// Answers for the get_hospital_info assistant tool and the website.
+model HospitalInfoEntry {
+  topic     InfoTopic @id
+  content   Json /// LocalizedText, Markdown
+  updatedAt DateTime  @updatedAt
+}
+
+/// ICD-10 subset (about 400 common codes in the seed), Turkish + English titles.
+model Icd10Code {
+  code      String                @id /// "I10", "J06.9"
+  titleTr   String
+  titleEn   String
+  chapter   String?
+  searchKey String
+  isActive  Boolean               @default(true)
+  diagnoses Diagnosis[]
+  history   MedicalHistoryEntry[]
+}
+
+// ═════════════════════════════ 4. People ════════════════════════════════════
+
+enum IdentityType {
+  TCKN // T.C. Kimlik No, 11 digits with checksum
+  YKN // Yabancı Kimlik No (starts with 99, same checksum)
+  PASSPORT
+}
+
+enum Sex {
+  FEMALE
+  MALE
+  UNKNOWN
+}
+
+enum BloodType {
+  A_POS
+  A_NEG
+  B_POS
+  B_NEG
+  AB_POS
+  AB_NEG
+  O_POS // shown as "0 Rh+" in Turkish
+  O_NEG
+  UNKNOWN
+}
+
+model Patient {
+  id                       String       @id @default(uuid(7)) @db.Uuid
+  userId                   String?      @unique @db.Uuid /// null when registered at the desk without an online account
+  user                     User?        @relation(fields: [userId], references: [id])
+  patientNo                String       @unique /// dosya no, "MC-2026-000123"
+  identityType             IdentityType
+  nationalIdEnc            String? /// TCKN or YKN
+  nationalIdHash           String?      @unique
+  nationalIdMasked         String? /// "123******45"
+  passportNoEnc            String?
+  passportHash             String?      @unique /// HMAC of country + number
+  nationality              String       @default("TR") /// ISO 3166-1 alpha-2
+  firstName                String
+  lastName                 String
+  searchKey                String
+  birthDate                DateTime     @db.Date
+  sex                      Sex
+  phone                    String? /// E.164
+  email                    String?
+  provinceId               Int?
+  province                 Province?    @relation(fields: [provinceId], references: [id])
+  districtId               Int?
+  district                 District?    @relation(fields: [districtId], references: [id])
+  neighbourhood            String? /// mahalle
+  addressLine              String?
+  postalCode               String?
+  bloodType                BloodType    @default(UNKNOWN)
+  emergencyContactName     String?
+  emergencyContactRelation String?
+  emergencyContactPhone    String?
+  createdAt                DateTime     @default(now())
+  updatedAt                DateTime     @updatedAt
+  anonymizedAt             DateTime?
+
+  allergies     Allergy[]
+  history       MedicalHistoryEntry[]
+  insurances    PatientInsurance[]
+  appointments  Appointment[]
+  encounters    Encounter[]
+  attachments   Attachment[]
+  prescriptions Prescription[]
+  labOrders     LabOrder[]
+  admissions    Admission[]
+  invoices      Invoice[]
+  consents      ConsentRecord[]
+  dataRequests  DataSubjectRequest[]
+
+  @@index([searchKey])
+}
+
+enum AllergyType {
+  DRUG
+  FOOD
+  ENVIRONMENTAL
+  OTHER
+}
+
+enum AllergySeverity {
+  MILD
+  MODERATE
+  SEVERE
+  LIFE_THREATENING
+}
+
+model Allergy {
+  id           String          @id @default(uuid(7)) @db.Uuid
+  patientId    String          @db.Uuid
+  patient      Patient         @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  type         AllergyType
+  substanceEnc String /// "Penisilin"
+  reactionEnc  String?
+  severity     AllergySeverity
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@index([patientId])
+}
+
+enum HistoryKind {
+  CHRONIC_CONDITION
+  PAST_SURGERY
+  FAMILY_HISTORY
+  CURRENT_MEDICATION
+  HABIT // smoking, alcohol
+  VACCINATION
+}
+
+model MedicalHistoryEntry {
+  id             String      @id @default(uuid(7)) @db.Uuid
+  patientId      String      @db.Uuid
+  patient        Patient     @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  kind           HistoryKind
+  icd10Code      String?
+  icd10          Icd10Code?  @relation(fields: [icd10Code], references: [code])
+  descriptionEnc String
+  startedOn      DateTime?   @db.Date
+  endedOn        DateTime?   @db.Date
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([patientId, kind])
+}
+
+enum Position {
+  DOCTOR
+  NURSE
+  RECEPTIONIST
+  ADMINISTRATOR
+  PHARMACIST
+  LAB_TECHNICIAN
+}
+
+/// Staff record (admin "Personel" screen). Staff without a login have no userId.
+model Employee {
+  id             String      @id @default(uuid(7)) @db.Uuid
+  userId         String?     @unique @db.Uuid
+  user           User?       @relation(fields: [userId], references: [id])
+  employeeNo     String      @unique /// sicil no
+  firstName      String
+  lastName       String
+  searchKey      String
+  nationalIdEnc  String
+  nationalIdHash String      @unique
+  position       Position
+  departmentId   String?     @db.Uuid
+  department     Department? @relation(fields: [departmentId], references: [id])
+  phone          String?
+  email          String?
+  hireDate       DateTime    @db.Date
+  isActive       Boolean     @default(true)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  doctor         Doctor?
+
+  @@index([searchKey])
+}
+
+// ═════════════════════════════ 5. Polyclinics & doctors ═════════════════════
+
+/// Dahiliye, Kardiyoloji, Ortopedi, Kadın Doğum, Çocuk Sağlığı, Göz, KBB,
+/// Nöroloji, Dermatoloji (polyclinics) + Acil (emergency, no online booking).
+model Department {
+  id           String  @id @default(uuid(7)) @db.Uuid
+  code         String  @unique /// "KARDIYOLOJI"
+  slug         String  @unique /// "kardiyoloji"
+  name         Json /// LocalizedText
+  description  Json? /// LocalizedText
+  icon         String /// lucide icon name, e.g. "heart-pulse"
+  isPolyclinic Boolean @default(true)
+  isEmergency  Boolean @default(false)
+  location     String? /// "B Blok, 2. Kat"
+  phoneExt     String?
+  displayOrder Int     @default(0)
+  isActive     Boolean @default(true)
+
+  doctors      Doctor[]
+  employees    Employee[]
+  appointments Appointment[]
+  encounters   Encounter[]
+  wards        Ward[]
+  admissions   Admission[]
+}
+
+enum DoctorTitle {
+  DR // Dr.
+  OP_DR // Op. Dr.
+  UZM_DR // Uzm. Dr.
+  DOC_DR // Doç. Dr.
+  PROF_DR // Prof. Dr.
+}
+
+model Doctor {
+  id                   String      @id @default(uuid(7)) @db.Uuid
+  employeeId           String      @unique @db.Uuid
+  employee             Employee    @relation(fields: [employeeId], references: [id])
+  title                DoctorTitle
+  departmentId         String      @db.Uuid
+  department           Department  @relation(fields: [departmentId], references: [id])
+  specialty            Json? /// LocalizedText, e.g. "Girişimsel Kardiyoloji"
+  bio                  Json? /// LocalizedText
+  photoUrl             String?
+  languages            String[]    @default(["tr"])
+  registryNo           String?     @unique /// diploma tescil no
+  examFeeKurus         Int /// private-patient exam fee
+  slotMinutes          Int         @default(15)
+  acceptsOnlineBooking Boolean     @default(true)
+  displayOrder         Int         @default(0)
+
+  schedules     DoctorSchedule[]
+  exceptions    ScheduleException[]
+  appointments  Appointment[]
+  encounters    Encounter[]
+  prescriptions Prescription[]
+  labOrders     LabOrder[]
+  admissions    Admission[]
+}
+
+/// Weekly working hours (Istanbul local time, minutes after midnight).
+model DoctorSchedule {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  doctorId    String    @db.Uuid
+  doctor      Doctor    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  weekday     Int /// ISO: 1 = Pazartesi ... 7 = Pazar
+  startMinute Int /// 540 = 09:00
+  endMinute   Int /// 1020 = 17:00
+  breakStart  Int? /// 720 = 12:00 (öğle arası)
+  breakEnd    Int?
+  slotMinutes Int? /// overrides Doctor.slotMinutes
+  room        String?
+  validFrom   DateTime  @db.Date
+  validTo     DateTime? @db.Date
+
+  @@index([doctorId, weekday])
+}
+
+enum ExceptionReason {
+  ANNUAL_LEAVE
+  SICK_LEAVE
+  CONGRESS
+  ON_CALL_REST // nöbet izni
+  OTHER
+}
+
+/// Blocks a doctor's slots (leave, congress, ...). Holidays block everyone.
+model ScheduleException {
+  id       String          @id @default(uuid(7)) @db.Uuid
+  doctorId String          @db.Uuid
+  doctor   Doctor          @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  startsAt DateTime
+  endsAt   DateTime
+  reason   ExceptionReason
+  note     String?
+
+  @@index([doctorId, startsAt])
+}
+
+// ═════════════════════════════ 6. Appointments ══════════════════════════════
+// Free slots are computed, not stored:
+//   schedule − breaks − exceptions − holidays − active appointments.
+
+enum AppointmentStatus {
+  PENDING // Beklemede
+  CONFIRMED // Onaylandı
+  CHECKED_IN // Geldi (reception check-in)
+  COMPLETED // Tamamlandı
+  CANCELLED // İptal
+  NO_SHOW // Gelmedi
+}
+
+enum BookingChannel {
+  WEB
+  ASSISTANT
+  RECEPTION
+  PHONE
+  MHRS
+}
+
+enum CoverageType {
+  SGK
+  PRIVATE_INSURANCE // Özel Sigorta
+  SUPPLEMENTARY // Tamamlayıcı Sağlık Sigortası (TSS)
+  SELF_PAY // Ücretli
+}
+
+model Appointment {
+  id            String            @id @default(uuid(7)) @db.Uuid
+  patientId     String            @db.Uuid
+  patient       Patient           @relation(fields: [patientId], references: [id])
+  doctorId      String            @db.Uuid
+  doctor        Doctor            @relation(fields: [doctorId], references: [id])
+  departmentId  String            @db.Uuid /// copied at booking, for department-load analytics
+  department    Department        @relation(fields: [departmentId], references: [id])
+  startsAt      DateTime
+  endsAt        DateTime
+  status        AppointmentStatus @default(PENDING)
+  channel       BookingChannel
+  coverageType  CoverageType /// copied at booking, for the SGK / private ratio
+  complaintEnc  String? /// patient's note when booking
+  queueNo       Int? /// given at check-in
+  confirmedAt   DateTime?
+  checkedInAt   DateTime?
+  completedAt   DateTime?
+  cancelledAt   DateTime?
+  cancelReason  String?
+  cancelledById String?           @db.Uuid
+  cancelledBy   User?             @relation("AppointmentCancelledBy", fields: [cancelledById], references: [id])
+  createdById   String?           @db.Uuid
+  createdBy     User?             @relation("AppointmentCreatedBy", fields: [createdById], references: [id])
+  mhrsRef       String? /// MHRS appointment number (mock)
+  reminderAt    DateTime? /// when the SMS reminder was sent
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  encounter     Encounter?
+
+  @@index([doctorId, startsAt])
+  @@index([patientId, startsAt])
+  @@index([status, startsAt])
+}
+
+// ═════════════════════════════ 7. Medical records (EMR) ═════════════════════
+
+enum EncounterType {
+  OUTPATIENT
+  EMERGENCY
+  INPATIENT
+  FOLLOW_UP
+}
+
+enum EncounterStatus {
+  OPEN
+  CLOSED
+  CANCELLED
+}
+
+/// One visit (muayene). Clinical text is encrypted.
+model Encounter {
+  id             String          @id @default(uuid(7)) @db.Uuid
+  protocolNo     String          @unique /// muayene protokol no
+  patientId      String          @db.Uuid
+  patient        Patient         @relation(fields: [patientId], references: [id])
+  doctorId       String          @db.Uuid
+  doctor         Doctor          @relation(fields: [doctorId], references: [id])
+  departmentId   String          @db.Uuid
+  department     Department      @relation(fields: [departmentId], references: [id])
+  appointmentId  String?         @unique @db.Uuid
+  appointment    Appointment?    @relation(fields: [appointmentId], references: [id])
+  admissionId    String?         @db.Uuid
+  admission      Admission?      @relation(fields: [admissionId], references: [id])
+  type           EncounterType
+  status         EncounterStatus @default(OPEN)
+  startedAt      DateTime        @default(now())
+  endedAt        DateTime?
+  complaintEnc   String? /// şikayet
+  historyEnc     String? /// anamnez
+  examinationEnc String? /// fizik muayene
+  vitalsEnc      String? /// JSON: blood pressure, pulse, temperature, SpO2, height, weight
+  planEnc        String? /// tedavi planı
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  diagnoses     Diagnosis[]
+  attachments   Attachment[]
+  prescriptions Prescription[]
+  labOrders     LabOrder[]
+  provisions    InsuranceProvision[]
+  invoices      Invoice[]
+
+  @@index([patientId, startedAt])
+  @@index([doctorId, startedAt])
+}
+
+enum DiagnosisKind {
+  PRELIMINARY // ön tanı
+  PRIMARY // kesin tanı
+  SECONDARY
+}
+
+model Diagnosis {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  encounterId String        @db.Uuid
+  encounter   Encounter     @relation(fields: [encounterId], references: [id], onDelete: Cascade)
+  icd10Code   String
+  icd10       Icd10Code     @relation(fields: [icd10Code], references: [code])
+  kind        DiagnosisKind
+  noteEnc     String?
+  createdAt   DateTime      @default(now())
+
+  @@unique([encounterId, icd10Code])
+}
+
+/// Files (reports, images, PDFs). The file itself is encrypted in storage.
+model Attachment {
+  id             String        @id @default(uuid(7)) @db.Uuid
+  patientId      String        @db.Uuid
+  patient        Patient       @relation(fields: [patientId], references: [id])
+  encounterId    String?       @db.Uuid
+  encounter      Encounter?    @relation(fields: [encounterId], references: [id])
+  labOrderItemId String?       @db.Uuid
+  labOrderItem   LabOrderItem? @relation(fields: [labOrderItemId], references: [id])
+  fileName       String
+  mimeType       String
+  sizeBytes      Int
+  sha256         String
+  storageKey     String        @unique
+  uploadedById   String        @db.Uuid
+  uploadedBy     User          @relation("AttachmentUploadedBy", fields: [uploadedById], references: [id])
+  createdAt      DateTime      @default(now())
+  deletedAt      DateTime?
+
+  @@index([patientId, createdAt])
+}
+
+// ═════════════════════════════ 8. e-Reçete ══════════════════════════════════
+// Outpatient prescriptions are filled by community pharmacies through the
+// e-Reçete system; the hospital pharmacy (section 10) serves inpatients/ER.
+
+enum PrescriptionColor {
+  WHITE // normal
+  RED // narcotics
+  GREEN // psychotropics
+  ORANGE
+  PURPLE
+}
+
+enum PrescriptionStatus {
+  DRAFT
+  ISSUED
+  DISPENSED
+  PARTIALLY_DISPENSED
+  CANCELLED
+}
+
+model Prescription {
+  id             String             @id @default(uuid(7)) @db.Uuid
+  prescriptionNo String?            @unique /// 7-character e-Reçete no, issued by the (mock) e-Reçete service
+  patientId      String             @db.Uuid
+  patient        Patient            @relation(fields: [patientId], references: [id])
+  doctorId       String             @db.Uuid
+  doctor         Doctor             @relation(fields: [doctorId], references: [id])
+  encounterId    String             @db.Uuid
+  encounter      Encounter          @relation(fields: [encounterId], references: [id])
+  color          PrescriptionColor  @default(WHITE)
+  status         PrescriptionStatus @default(DRAFT)
+  diagnosisCodes String[] /// ICD-10 codes printed on the prescription
+  noteEnc        String?
+  issuedAt       DateTime?
+  cancelledAt    DateTime?
+  cancelReason   String?
+  createdAt      DateTime           @default(now())
+  items          PrescriptionItem[]
+
+  @@index([patientId, issuedAt])
+}
+
+enum DosePeriod {
+  DAILY
+  WEEKLY
+  MONTHLY
+  AS_NEEDED
+}
+
+enum UsageRoute {
+  ORAL
+  TOPICAL
+  INHALATION
+  INTRAMUSCULAR
+  INTRAVENOUS
+  SUBCUTANEOUS
+  OPHTHALMIC
+  OTIC
+  NASAL
+  RECTAL
+  VAGINAL
+  OTHER
+}
+
+/// "2 x 1, oral, 1 kutu" = timesPerPeriod 2, unitsPerDose 1, DAILY, ORAL, boxes 1
+model PrescriptionItem {
+  id              String       @id @default(uuid(7)) @db.Uuid
+  prescriptionId  String       @db.Uuid
+  prescription    Prescription @relation(fields: [prescriptionId], references: [id], onDelete: Cascade)
+  medicineId      String?      @db.Uuid
+  medicine        Medicine?    @relation(fields: [medicineId], references: [id])
+  medicineName    String /// copied, so the prescription never changes
+  barcode         String?
+  timesPerPeriod  Int
+  unitsPerDose    Decimal      @db.Decimal(6, 2)
+  period          DosePeriod
+  route           UsageRoute
+  boxes           Int          @default(1)
+  durationDays    Int?
+  instructionsEnc String? /// "tok karnına"
+}
+
+// ═════════════════════════════ 9. Laboratory ════════════════════════════════
+
+enum LabCategory {
+  BIOCHEMISTRY
+  HEMATOLOGY
+  HORMONE
+  IMMUNOLOGY
+  MICROBIOLOGY
+  URINALYSIS
+  COAGULATION
+  SEROLOGY
+  OTHER
+}
+
+enum SpecimenType {
+  BLOOD
+  SERUM
+  PLASMA
+  URINE
+  STOOL
+  SWAB
+  OTHER
+}
+
+enum LabResultType {
+  NUMERIC
+  TEXT
+  POSITIVE_NEGATIVE
+}
+
+/// A group ordered together, e.g. HEMOGRAM (WBC, RBC, HGB, HCT, PLT, ...).
+model LabPanel {
+  id    String    @id @default(uuid(7)) @db.Uuid
+  code  String    @unique
+  name  Json /// LocalizedText
+  tests LabTest[]
+}
+
+model LabTest {
+  id              String              @id @default(uuid(7)) @db.Uuid
+  code            String              @unique /// "GLU"
+  loinc           String?
+  sutCode         String? /// SGK price-list code
+  name            Json /// LocalizedText, e.g. "Açlık Kan Şekeri"
+  category        LabCategory
+  specimen        SpecimenType
+  resultType      LabResultType       @default(NUMERIC)
+  unit            String? /// "mg/dL"
+  decimals        Int                 @default(1)
+  panelId         String?             @db.Uuid
+  panel           LabPanel?           @relation(fields: [panelId], references: [id])
+  priceKurus      Int
+  sgkPriceKurus   Int?
+  turnaroundHours Int                 @default(24)
+  isActive        Boolean             @default(true)
+  ranges          LabReferenceRange[]
+  items           LabOrderItem[]
+}
+
+/// Reference ranges by sex and age (days, so newborn ranges fit).
+model LabReferenceRange {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  testId       String   @db.Uuid
+  test         LabTest  @relation(fields: [testId], references: [id], onDelete: Cascade)
+  sex          Sex? /// null = both
+  ageMinDays   Int      @default(0)
+  ageMaxDays   Int?
+  low          Decimal? @db.Decimal(12, 4)
+  high         Decimal? @db.Decimal(12, 4)
+  criticalLow  Decimal? @db.Decimal(12, 4)
+  criticalHigh Decimal? @db.Decimal(12, 4)
+  textNormal   String? /// "Negatif"
+
+  @@index([testId])
+}
+
+enum LabPriority {
+  ROUTINE
+  URGENT
+  STAT
+}
+
+enum LabOrderStatus {
+  ORDERED
+  SAMPLE_COLLECTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+model LabOrder {
+  id              String         @id @default(uuid(7)) @db.Uuid
+  orderNo         String         @unique /// "LAB-2026-000123"
+  sampleBarcode   String?        @unique
+  patientId       String         @db.Uuid
+  patient         Patient        @relation(fields: [patientId], references: [id])
+  doctorId        String         @db.Uuid
+  doctor          Doctor         @relation(fields: [doctorId], references: [id])
+  encounterId     String?        @db.Uuid
+  encounter       Encounter?     @relation(fields: [encounterId], references: [id])
+  priority        LabPriority    @default(ROUTINE)
+  status          LabOrderStatus @default(ORDERED)
+  clinicalNoteEnc String?
+  orderedAt       DateTime       @default(now())
+  collectedAt     DateTime?
+  completedAt     DateTime?
+  cancelledAt     DateTime?
+  items           LabOrderItem[]
+
+  @@index([patientId, orderedAt])
+  @@index([status, orderedAt])
+}
+
+enum LabItemStatus {
+  PENDING
+  RESULTED
+  VERIFIED // released to doctor and patient
+  CANCELLED
+}
+
+enum LabFlag {
+  NORMAL
+  LOW
+  HIGH
+  CRITICAL_LOW
+  CRITICAL_HIGH
+  ABNORMAL // non-numeric result outside normal
+}
+
+/// One test inside an order, with its result. The value is encrypted;
+/// the flag and the reference range used are kept for lists and charts.
+model LabOrderItem {
+  id           String        @id @default(uuid(7)) @db.Uuid
+  orderId      String        @db.Uuid
+  order        LabOrder      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  testId       String        @db.Uuid
+  test         LabTest       @relation(fields: [testId], references: [id])
+  status       LabItemStatus @default(PENDING)
+  valueEnc     String?
+  flag         LabFlag?
+  unit         String?
+  refLow       Decimal?      @db.Decimal(12, 4)
+  refHigh      Decimal?      @db.Decimal(12, 4)
+  refText      String?
+  commentEnc   String?
+  resultedAt   DateTime?
+  resultedById String?       @db.Uuid
+  resultedBy   User?         @relation("LabResultEnteredBy", fields: [resultedById], references: [id])
+  verifiedAt   DateTime?
+  verifiedById String?       @db.Uuid
+  verifiedBy   User?         @relation("LabResultVerifiedBy", fields: [verifiedById], references: [id])
+  attachments  Attachment[]
+  invoiceLine  InvoiceLine?
+
+  @@unique([orderId, testId])
+}
+
+// ═════════════════════════════ 10. Pharmacy ═════════════════════════════════
+
+enum DosageForm {
+  TABLET
+  CAPSULE
+  SYRUP
+  SUSPENSION
+  INJECTION
+  CREAM
+  OINTMENT
+  DROPS
+  INHALER
+  SPRAY
+  SUPPOSITORY
+  POWDER
+  OTHER
+}
+
+model Medicine {
+  id                   String            @id @default(uuid(7)) @db.Uuid
+  barcode              String            @unique /// GTIN-13 (Turkish products start with 869)
+  name                 String /// "Parol 500 mg 20 tablet"
+  searchKey            String
+  activeIngredient     String /// "Parasetamol"
+  atcCode              String? /// "N02BE01"
+  form                 DosageForm
+  strength             String? /// "500 mg"
+  packageSize          Int
+  manufacturer         String?
+  prescriptionColor    PrescriptionColor @default(WHITE) /// prescription type it needs
+  requiresPrescription Boolean           @default(true)
+  isSgkReimbursed      Boolean           @default(true)
+  unitPriceKurus       Int
+  reorderLevel         Int               @default(20) /// low-stock alert below this many boxes
+  isActive             Boolean           @default(true)
+
+  batches           MedicineBatch[]
+  prescriptionItems PrescriptionItem[]
+
+  @@index([searchKey])
+}
+
+/// Stock per lot (ITS karekod carries GTIN + serial + lot + expiry).
+model MedicineBatch {
+  id         String          @id @default(uuid(7)) @db.Uuid
+  medicineId String          @db.Uuid
+  medicine   Medicine        @relation(fields: [medicineId], references: [id])
+  lotNo      String
+  expiryDate DateTime        @db.Date
+  quantity   Int /// boxes on hand
+  location   String? /// "Ana Eczane, Raf C-4"
+  supplier   String?
+  receivedAt DateTime        @default(now())
+  movements  StockMovement[]
+
+  @@unique([medicineId, lotNo])
+  @@index([expiryDate])
+}
+
+enum StockMovementType {
+  RECEIPT
+  DISPENSE
+  RETURN
+  ADJUSTMENT
+  EXPIRED_DISPOSAL
+  TRANSFER
+}
+
+model StockMovement {
+  id            String            @id @default(uuid(7)) @db.Uuid
+  batchId       String            @db.Uuid
+  batch         MedicineBatch     @relation(fields: [batchId], references: [id])
+  type          StockMovementType
+  quantity      Int /// + in, − out
+  reason        String?
+  admissionId   String?           @db.Uuid /// inpatient it was dispensed to
+  admission     Admission?        @relation(fields: [admissionId], references: [id])
+  itsSerials    String[] /// box serials reported to ITS (mock)
+  itsNotifiedAt DateTime?
+  performedById String            @db.Uuid
+  performedBy   User              @relation("StockMovementBy", fields: [performedById], references: [id])
+  createdAt     DateTime          @default(now())
+  invoiceLine   InvoiceLine?
+
+  @@index([batchId, createdAt])
+}
+
+// ═════════════════════════════ 11. Wards & beds ═════════════════════════════
+
+enum WardType {
+  GENERAL
+  SURGICAL
+  ICU
+  PEDIATRIC
+  MATERNITY
+  EMERGENCY_OBSERVATION
+}
+
+model Ward {
+  id           String      @id @default(uuid(7)) @db.Uuid
+  code         String      @unique /// "3A"
+  name         Json /// LocalizedText
+  type         WardType
+  departmentId String?     @db.Uuid
+  department   Department? @relation(fields: [departmentId], references: [id])
+  building     String? /// "A Blok"
+  floor        Int
+  rooms        Room[]
+}
+
+enum RoomGender {
+  FEMALE
+  MALE
+  MIXED
+}
+
+model Room {
+  id          String     @id @default(uuid(7)) @db.Uuid
+  wardId      String     @db.Uuid
+  ward        Ward       @relation(fields: [wardId], references: [id])
+  number      String /// "301"
+  gender      RoomGender @default(MIXED)
+  isIsolation Boolean    @default(false)
+  sortOrder   Int        @default(0)
+  beds        Bed[]
+
+  @@unique([wardId, number])
+}
+
+enum BedStatus {
+  AVAILABLE
+  OCCUPIED
+  RESERVED
+  CLEANING
+  OUT_OF_SERVICE
+}
+
+model Bed {
+  id         String      @id @default(uuid(7)) @db.Uuid
+  roomId     String      @db.Uuid
+  room       Room        @relation(fields: [roomId], references: [id])
+  label      String /// "301-A"
+  status     BedStatus   @default(AVAILABLE)
+  sortOrder  Int         @default(0)
+  admissions Admission[]
+
+  @@unique([roomId, label])
+}
+
+enum AdmissionStatus {
+  ACTIVE
+  DISCHARGED
+  TRANSFERRED_OUT
+  CANCELLED
+}
+
+/// Yatış. A bed transfer updates bedId and writes an audit entry.
+model Admission {
+  id                  String          @id @default(uuid(7)) @db.Uuid
+  admissionNo         String          @unique
+  patientId           String          @db.Uuid
+  patient             Patient         @relation(fields: [patientId], references: [id])
+  bedId               String          @db.Uuid
+  bed                 Bed             @relation(fields: [bedId], references: [id])
+  departmentId        String          @db.Uuid
+  department          Department      @relation(fields: [departmentId], references: [id])
+  attendingDoctorId   String          @db.Uuid
+  attendingDoctor     Doctor          @relation(fields: [attendingDoctorId], references: [id])
+  status              AdmissionStatus @default(ACTIVE)
+  admittedAt          DateTime        @default(now())
+  expectedDischargeAt DateTime?
+  dischargedAt        DateTime?
+  reasonEnc           String?
+  dischargeSummaryEnc String? /// epikriz
+
+  encounters     Encounter[]
+  stockMovements StockMovement[]
+  provisions     InsuranceProvision[]
+  invoices       Invoice[]
+
+  @@index([bedId, status])
+  @@index([patientId, admittedAt])
+}
+
+// ═════════════════════════════ 12. Insurance & billing ══════════════════════
+
+/// SGK + contracted insurers. Seed insurers are fictional names with
+/// generated monogram logos (no real company branding).
+model InsuranceProvider {
+  id           String       @id @default(uuid(7)) @db.Uuid
+  code         String       @unique /// "SGK", "ANKA_SIGORTA"
+  name         String
+  type         CoverageType
+  logoUrl      String?
+  isContracted Boolean      @default(true)
+  phone        String?
+  displayOrder Int          @default(0)
+
+  policies          CoveragePolicy[]
+  patientInsurances PatientInsurance[]
+}
+
+enum ServiceCategory {
+  EXAMINATION
+  LAB
+  IMAGING
+  PROCEDURE
+  MEDICINE
+  BED_DAY
+  OTHER
+}
+
+/// How much an insurer pays per service category, and the patient's share
+/// (katılım payı). Used by billing and by the check_insurance assistant tool.
+model CoveragePolicy {
+  id                      String            @id @default(uuid(7)) @db.Uuid
+  providerId              String            @db.Uuid
+  provider                InsuranceProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  category                ServiceCategory
+  coveragePercent         Int /// 0–100, share the insurer pays
+  fixedCopayKurus         Int               @default(0) /// e.g. SGK exam co-payment
+  additionalFeeCapPercent Int? /// SGK "ilave ücret": private hospitals may add up to this % of the SUT price
+  note                    Json? /// LocalizedText shown to patients
+
+  @@unique([providerId, category])
+}
+
+enum SgkStatus {
+  WORKER_4A
+  SELF_EMPLOYED_4B
+  CIVIL_SERVANT_4C
+  RETIRED
+  DEPENDENT
+  GSS // genel sağlık sigortası
+}
+
+model PatientInsurance {
+  id         String            @id @default(uuid(7)) @db.Uuid
+  patientId  String            @db.Uuid
+  patient    Patient           @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  providerId String            @db.Uuid
+  provider   InsuranceProvider @relation(fields: [providerId], references: [id])
+  policyNo   String?
+  sgkStatus  SgkStatus?
+  validFrom  DateTime          @db.Date
+  validTo    DateTime?         @db.Date
+  isPrimary  Boolean           @default(true)
+  verifiedAt DateTime? /// last MEDULA / insurer check (mock)
+  createdAt  DateTime          @default(now())
+
+  provisions InsuranceProvision[]
+  invoices   Invoice[]
+
+  @@index([patientId])
+}
+
+enum ProvisionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+/// Provizyon from SGK MEDULA or a private insurer (mock), per visit or stay.
+model InsuranceProvision {
+  id                 String           @id @default(uuid(7)) @db.Uuid
+  patientInsuranceId String           @db.Uuid
+  patientInsurance   PatientInsurance @relation(fields: [patientInsuranceId], references: [id])
+  encounterId        String?          @db.Uuid
+  encounter          Encounter?       @relation(fields: [encounterId], references: [id])
+  admissionId        String?          @db.Uuid
+  admission          Admission?       @relation(fields: [admissionId], references: [id])
+  provisionNo        String? /// MEDULA takip no
+  status             ProvisionStatus  @default(PENDING)
+  rejectionReason    String?
+  requestedAt        DateTime         @default(now())
+  respondedAt        DateTime?
+}
+
+/// Price list for exams, procedures, imaging and bed days (SUT-style codes).
+model ServiceItem {
+  id            String          @id @default(uuid(7)) @db.Uuid
+  code          String          @unique
+  name          Json /// LocalizedText
+  category      ServiceCategory
+  priceKurus    Int /// private list price
+  sgkPriceKurus Int? /// SUT price
+  taxCode       String          @default("HEALTH_SERVICE") /// TaxRate.code
+  isActive      Boolean         @default(true)
+  invoiceLines  InvoiceLine[]
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PARTIALLY_PAID
+  PAID
+  CANCELLED
+  REFUNDED
+}
+
+/// e-Fatura-style invoice with the insurer / patient split.
+model Invoice {
+  id                 String            @id @default(uuid(7)) @db.Uuid
+  invoiceNo          String            @unique /// "MCH2026000000123" (prefix + year + 9-digit sequence)
+  ettn               String            @unique @db.Uuid /// e-Fatura universal id
+  patientId          String            @db.Uuid
+  patient            Patient           @relation(fields: [patientId], references: [id])
+  encounterId        String?           @db.Uuid
+  encounter          Encounter?        @relation(fields: [encounterId], references: [id])
+  admissionId        String?           @db.Uuid
+  admission          Admission?        @relation(fields: [admissionId], references: [id])
+  patientInsuranceId String?           @db.Uuid
+  patientInsurance   PatientInsurance? @relation(fields: [patientInsuranceId], references: [id])
+  coverageType       CoverageType
+  status             InvoiceStatus     @default(DRAFT)
+  issueDate          DateTime?
+  dueDate            DateTime?
+  currency           String            @default("TRY")
+  subtotalKurus      Int /// before KDV
+  kdvKurus           Int
+  totalKurus         Int
+  insurerShareKurus  Int /// kurum payı
+  patientShareKurus  Int /// hasta payı
+  paidKurus          Int               @default(0)
+  note               String?
+  issuedById         String?           @db.Uuid
+  issuedBy           User?             @relation("InvoiceIssuedBy", fields: [issuedById], references: [id])
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  cancelledAt        DateTime?
+
+  lines    InvoiceLine[]
+  payments Payment[]
+
+  @@index([patientId, issueDate])
+  @@index([status, issueDate])
+}
+
+model InvoiceLine {
+  id                String          @id @default(uuid(7)) @db.Uuid
+  invoiceId         String          @db.Uuid
+  invoice           Invoice         @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  category          ServiceCategory
+  description       String
+  serviceItemId     String?         @db.Uuid
+  serviceItem       ServiceItem?    @relation(fields: [serviceItemId], references: [id])
+  labOrderItemId    String?         @unique @db.Uuid
+  labOrderItem      LabOrderItem?   @relation(fields: [labOrderItemId], references: [id])
+  stockMovementId   String?         @unique @db.Uuid
+  stockMovement     StockMovement?  @relation(fields: [stockMovementId], references: [id])
+  quantity          Int             @default(1)
+  unitPriceKurus    Int
+  discountKurus     Int             @default(0)
+  kdvRateBp         Int /// rate used, copied from TaxRate
+  kdvKurus          Int
+  lineTotalKurus    Int /// incl. KDV
+  insurerShareKurus Int
+  patientShareKurus Int
+  sortOrder         Int             @default(0)
+}
+
+enum PaymentMethod {
+  CASH
+  CREDIT_CARD
+  DEBIT_CARD
+  BANK_TRANSFER
+  INSURER
+}
+
+model Payment {
+  id           String        @id @default(uuid(7)) @db.Uuid
+  invoiceId    String        @db.Uuid
+  invoice      Invoice       @relation(fields: [invoiceId], references: [id])
+  amountKurus  Int
+  method       PaymentMethod
+  reference    String? /// POS slip or EFT reference
+  paidAt       DateTime      @default(now())
+  refundedAt   DateTime?
+  receivedById String?       @db.Uuid
+  receivedBy   User?         @relation("PaymentReceivedBy", fields: [receivedById], references: [id])
+
+  @@index([invoiceId])
+}
+
+// ═════════════════════════════ 13. Notifications ════════════════════════════
+
+enum NotificationKind {
+  APPOINTMENT_BOOKED
+  APPOINTMENT_CONFIRMED
+  APPOINTMENT_REMINDER
+  APPOINTMENT_CANCELLED
+  LAB_RESULT_READY
+  PRESCRIPTION_ISSUED
+  INVOICE_ISSUED
+  LOW_STOCK
+  DATA_REQUEST_UPDATE
+  SYSTEM
+}
+
+/// The text is not stored: the client renders kind + params in the reader's
+/// language through i18next, so a notification switches language with the UI.
+model Notification {
+  id         String                 @id @default(uuid(7)) @db.Uuid
+  userId     String                 @db.Uuid
+  user       User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind       NotificationKind
+  params     Json /// e.g. { "doctor": "Prof. Dr. Ayşe Yılmaz", "startsAt": "..." }
+  link       String? /// in-app route
+  readAt     DateTime?
+  createdAt  DateTime               @default(now())
+  deliveries NotificationDelivery[]
+
+  @@index([userId, readAt, createdAt])
+}
+
+enum DeliveryChannel {
+  IN_APP
+  SMS
+  EMAIL
+}
+
+enum DeliveryStatus {
+  QUEUED
+  SENT
+  DELIVERED
+  FAILED
+  SKIPPED_NO_CONSENT // marketing messages without consent
+}
+
+model NotificationDelivery {
+  id                String          @id @default(uuid(7)) @db.Uuid
+  notificationId    String          @db.Uuid
+  notification      Notification    @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  channel           DeliveryChannel
+  status            DeliveryStatus  @default(QUEUED)
+  sendAt            DateTime        @default(now()) /// later for reminders (24 h before)
+  provider          String? /// "netgsm-mock"
+  providerMessageId String?
+  destinationMasked String?
+  attempts          Int             @default(0)
+  error             String?
+  sentAt            DateTime?
+
+  @@index([status, sendAt])
+}
+
+// ═════════════════════════════ 14. MediAsistan (AI chat) ════════════════════
+
+model ChatConversation {
+  id         String            @id @default(uuid(7)) @db.Uuid
+  userId     String            @db.Uuid
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title      String?
+  model      String /// "claude-sonnet-5-5"
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+  archivedAt DateTime?
+  messages   ChatMessage[]
+  actions    AssistantAction[]
+
+  @@index([userId, updatedAt])
+}
+
+enum ChatRole {
+  USER // includes tool_result blocks
+  ASSISTANT // includes text, tool_use and thinking blocks
+}
+
+/// Content is the exact Claude API content-block array, encrypted, so it can
+/// be replayed unchanged on the next request (chat may contain health data).
+model ChatMessage {
+  id              String           @id @default(uuid(7)) @db.Uuid
+  conversationId  String           @db.Uuid
+  conversation    ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role            ChatRole
+  contentEnc      String
+  emergency       Boolean          @default(false) /// tripped the emergency detector (112 banner)
+  stopReason      String?
+  inputTokens     Int?
+  outputTokens    Int?
+  cacheReadTokens Int?
+  createdAt       DateTime         @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+enum AssistantActionType {
+  BOOK_APPOINTMENT
+  CANCEL_APPOINTMENT
+}
+
+enum AssistantActionStatus {
+  AWAITING_CONFIRMATION
+  CONFIRMED
+  DECLINED
+  EXPIRED
+  FAILED
+}
+
+/// Booking or cancelling never happens inside a tool call. The tool creates
+/// an action; the UI shows a confirm card; only the user's click runs it.
+model AssistantAction {
+  id             String                @id @default(uuid(7)) @db.Uuid
+  conversationId String                @db.Uuid
+  conversation   ChatConversation      @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  type           AssistantActionType
+  payload        Json /// { doctorId, startsAt } or { appointmentId }
+  status         AssistantActionStatus @default(AWAITING_CONFIRMATION)
+  expiresAt      DateTime /// 10 minutes
+  decidedAt      DateTime?
+  appointmentId  String?               @db.Uuid /// result
+  createdAt      DateTime              @default(now())
+
+  @@index([conversationId, status])
+}
+
+// ═════════════════════════════ 15. Integrations (mock) ══════════════════════
+
+enum ExternalSystem {
+  ENABIZ
+  MHRS
+  MEDULA
+  ERECETE
+  ITS
+  SMS
+  EMAIL
+}
+
+/// Every call to an external (mock) service; personal data is redacted.
+model IntegrationLog {
+  id            BigInt         @id @default(autoincrement())
+  system        ExternalSystem
+  operation     String /// "provision.create", "appointment.sync"
+  success       Boolean
+  correlationId String?
+  durationMs    Int?
+  request       Json?
+  response      Json?
+  error         String?
+  createdAt     DateTime       @default(now())
+
+  @@index([system, createdAt])
+}
+</script>
+<script>
+{
+const raw = document.getElementById('raw').textContent.replace(/^\n/, '');
+const fold = s => String(s).toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// parse
+const lines = raw.split(/\r?\n/);
+const modelNames = new Set(lines.map(l => (l.match(/^model (\w+) \{/) || [])[1]).filter(Boolean));
+const sections = [];
+let sec = null, doc = [], cur = null;
+for (const line of lines) {
+  const h = line.match(/^\/\/ ═+ (\d+)\. (.+?) ═+/);
+  if (h) { sec = { n: +h[1], title: h[2], note: [], models: [], enums: [] }; sections.push(sec); doc = []; continue; }
+  if (!sec) continue;
+  if (!cur) {
+    if (/^\/\/\/ /.test(line)) { doc.push(line.slice(4)); continue; }
+    if (/^\/\/ /.test(line) && !sec.models.length && !sec.enums.length) { sec.note.push(line.slice(3).trim()); continue; }
+    const m = line.match(/^(model|enum) (\w+) \{/);
+    if (m) { cur = { kind: m[1], name: m[2], doc: doc.join(' '), items: [], uniques: [] }; doc = []; continue; }
+    if (!line.trim()) doc = [];
+    continue;
+  }
+  if (/^\}/.test(line)) { (cur.kind === 'model' ? sec.models : sec.enums).push(cur); cur = null; continue; }
+  const t = line.trim();
+  if (!t || t.startsWith('//') && cur.kind === 'model') continue;
+  if (cur.kind === 'enum') { const e = t.match(/^(\w+)\s*(?:\/\/\s*(.*))?$/); if (e) cur.items.push({ v: e[1], c: e[2] || '' }); continue; }
+  if (t.startsWith('@@')) { cur.uniques.push(t); continue; }
+  const f = t.match(/^(\w+)\s+(\w+)(\[\])?(\?)?\s*(.*)$/);
+  if (!f) continue;
+  const rest = f[5], di = rest.indexOf('///');
+  const attrs = di >= 0 ? rest.slice(0, di) : rest, note = di >= 0 ? rest.slice(di + 3).trim() : '';
+  cur.items.push({ name: f[1], type: f[2], list: !!f[3], opt: !!f[4], attrs, note, rel: modelNames.has(f[2]) });
+}
+const models = sections.flatMap(s => s.models);
+const enumCount = sections.reduce((a, s) => a + s.enums.length, 0);
+const fkCount = models.reduce((a, m) => a + m.items.filter(i => /@relation\([^)]*fields:/.test(i.attrs)).length, 0);
+
+// figures
+const figs = [[models.length, 'tables'], [enumCount, 'enums'], [fkCount, 'foreign keys'], [sections.length, 'domains']];
+document.getElementById('figs').innerHTML = figs.map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join('') + '<div class="ok"><strong>Valid in Prisma 7.10.1</strong><span>schema checked, SQL generated</span></div>';
+
+// incoming references
+const incoming = {};
+for (const m of models) for (const i of m.items) if (i.rel && /fields:/.test(i.attrs)) (incoming[i.type] ||= new Set()).add(m.name);
+
+// cards
+const typeOf = i => {
+  const db = (i.attrs.match(/@db\.(\w+)/) || [])[1];
+  const base = db === 'Uuid' ? 'uuid' : db === 'Date' ? 'date' : db === 'Decimal' ? 'decimal' : i.type;
+  return base + (i.list ? '[]' : '') + (i.opt ? '?' : '');
+};
+const tagsOf = (i, m) => {
+  const t = [];
+  if (/@id\b/.test(i.attrs)) t.push('<span class="tag key">id</span>');
+  else if (/@unique\b/.test(i.attrs)) t.push('<span class="tag key">unique</span>');
+  if (/Enc$/.test(i.name)) t.push('<span class="tag enc">encrypted</span>');
+  if (/Hash$/.test(i.name) && /nationalId|passport/.test(i.name)) t.push('<span class="tag">blind index</span>');
+  const fk = m.items.find(r => r.rel && new RegExp(`fields: \\[${i.name}\\]`).test(r.attrs));
+  if (fk) t.push(`<span class="tag">→ ${esc(fk.type)}</span>`);
+  const d = (i.attrs.match(/@default\(((?:[^()]|\([^()]*\))*)\)/) || [])[1];
+  if (d && !/^uuid|autoincrement/.test(d)) t.push(`<span class="tag">= ${esc(d)}</span>`);
+  return t.join('') + (i.note ? ' ' + esc(i.note) : '');
+};
+const card = m => {
+  const cols = m.items.filter(i => !i.rel);
+  const out = [...new Set(m.items.filter(i => i.rel && /fields:/.test(i.attrs)).map(i => i.type))];
+  const inn = [...(incoming[m.name] || [])].filter(n => !out.includes(n));
+  const hay = fold(m.name + ' ' + m.doc + ' ' + cols.map(c => c.name + ' ' + c.note).join(' '));
+  return `<article class="card" data-hay="${esc(hay)}">
+    <h4>${esc(m.name)} <small>${cols.length} columns</small></h4>
+    ${m.doc ? `<p>${esc(m.doc)}</p>` : ''}
+    <div class="chips">${out.map(n => `<span class="chip">→ ${esc(n)}</span>`).join('')}${inn.map(n => `<span class="chip in">← ${esc(n)}</span>`).join('')}</div>
+    <details><summary>Columns</summary><div class="scroll"><table class="cols"><tbody>
+      ${cols.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(typeOf(c))}</td><td>${tagsOf(c, m)}</td></tr>`).join('')}
+      ${m.uniques.map(u => `<tr><td colspan="3" class="alt">${esc(u)}</td></tr>`).join('')}
+    </tbody></table></div></details>
+  </article>`;
+};
+document.getElementById('schema').innerHTML = sections.map(s => `<section class="sec" data-sec>
+  <h3>${s.n}. ${esc(s.title)}</h3>
+  ${s.note.length ? `<p class="note">${esc(s.note.join(' '))}</p>` : ''}
+  <div class="cards">${s.models.map(card).join('')}</div>
+  ${s.enums.length ? `<details class="enums"><summary>${s.enums.length} enum${s.enums.length > 1 ? 's' : ''} in this domain</summary>${s.enums.map(e => `<div><b>${esc(e.name)}</b>: ${e.items.map(v => esc(v.v) + (v.c ? ` (${esc(v.c)})` : '')).join(' · ')}</div>`).join('')}</details>` : ''}
+</section>`).join('');
+
+document.getElementById('rawpre').textContent = raw;
+document.getElementById('rawsum').textContent = `The full schema.prisma file (${lines.length.toLocaleString('en')} lines)`;
+
+// filter
+const q = document.getElementById('q'), count = document.getElementById('count');
+const cards = [...document.querySelectorAll('.card')];
+const apply = () => {
+  const v = fold(q.value.trim());
+  let shown = 0;
+  for (const c of cards) { const ok = !v || c.dataset.hay.includes(v); c.hidden = !ok; if (ok) shown++; if (v && ok) c.querySelector('details').open = true; }
+  for (const s of document.querySelectorAll('[data-sec]')) s.hidden = !s.querySelector('.card:not([hidden])');
+  count.textContent = v ? `${shown} of ${cards.length} tables match` : `${cards.length} tables in ${sections.length} domains`;
+};
+q.addEventListener('input', apply);
+apply();
+const allBtn = document.getElementById('all');
+allBtn.addEventListener('click', () => {
+  const open = allBtn.dataset.open !== '1';
+  cards.forEach(c => c.querySelector('details').open = open);
+  allBtn.dataset.open = open ? '1' : '0';
+  allBtn.textContent = open ? 'Close all cards' : 'Open all cards';
+});
+
+// map nodes
+const nodes = [
+  [30, 40, 'MediAsistan', 'ChatMessage (encrypted)', 'AssistantAction (confirm)'],
+  [320, 40, 'Doctor', 'Department · DoctorSchedule', 'ScheduleException · Holiday'],
+  [880, 40, 'PatientInsurance', 'InsuranceProvider', 'CoveragePolicy · Provision'],
+  [30, 204, 'Patient', 'Allergy · MedicalHistory', 'ConsentRecord'],
+  [320, 204, 'Appointment', 'Beklemede → Onaylandı', '→ Tamamlandı / İptal'],
+  [610, 204, 'Encounter', 'anamnez · exam · vitals', 'Attachment'],
+  [880, 204, 'Invoice', 'InvoiceLine · Payment', 'KDV from TaxRate'],
+  [30, 368, 'Admission', 'Bed · Room · Ward', 'discharge summary'],
+  [320, 368, 'StockMovement', 'Medicine · MedicineBatch', 'ITS box serials'],
+  [610, 368, 'Prescription', 'Diagnosis · Icd10Code', 'PrescriptionItem'],
+  [880, 368, 'LabOrder', 'LabOrderItem · LabTest', 'LabReferenceRange'],
+];
+const main = new Set(['Patient', 'Appointment', 'Encounter', 'Invoice']);
+document.getElementById('nodes').innerHTML = nodes.map(([x, y, t, a, b]) => {
+  const m = main.has(t);
+  return `<g transform="translate(${x} ${y})">
+    <rect width="200" height="62" rx="12" fill="var(--bg)" stroke="${m ? '#0EA5A4' : 'currentColor'}" stroke-opacity="${m ? 1 : .3}" stroke-width="${m ? 2.4 : 1.2}"/>
+    <text x="14" y="23" font-size="14.5" font-weight="700">${esc(t)}</text>
+    <text x="14" y="41" font-size="11.5" fill-opacity=".75">${esc(a)}</text>
+    <text x="14" y="55" font-size="11.5" fill-opacity=".75">${esc(b)}</text>
+  </g>`;
+}).join('');
+}
+</script>
+</body></html>

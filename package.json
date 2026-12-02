@@ -1,0 +1,39 @@
+{
+  "name": "medicare-hastanesi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MediCare Hastanesi: hospital management system with the MediAsistan AI assistant (fictional demo hospital)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@11.28.13",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @medicare/client --filter @medicare/server dev",
+    "dev:client": "pnpm --filter @medicare/client dev",
+    "dev:server": "pnpm --filter @medicare/server dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint . --max-warnings 0",
+    "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter @medicare/client test:e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm format:check"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.15.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

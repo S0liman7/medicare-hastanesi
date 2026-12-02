@@ -1,0 +1,104 @@
+/*
+ * MediCare design tokens. Brand: teal #0EA5A4, deep navy #0B1F3A, mint accents.
+ * Every text/background pair used by components is checked against WCAG AA in
+ * src/styles/tokens.test.ts. Brand teal fails AA with white text (3.0:1), so
+ * primary buttons use navy text on teal (5.5:1) and links use --primary-strong.
+ */
+:root {
+  color-scheme: light;
+  --radius: 1rem;
+
+  --background: #f5f9fa;
+  --foreground: #0b1f3a;
+  --card: #ffffff;
+  --card-foreground: #0b1f3a;
+  --popover: #ffffff;
+  --popover-foreground: #0b1f3a;
+
+  --primary: #0ea5a4;
+  --primary-foreground: #0b1f3a;
+  --primary-strong: #0a7372;
+  --secondary: #e8eff3;
+  --secondary-foreground: #0b1f3a;
+  --muted: #edf3f6;
+  --muted-foreground: #4a5b70;
+  --accent: #d5f5ef;
+  --accent-foreground: #0b1f3a;
+  --destructive: #c81e1e;
+
+  --border: #d7e2e8;
+  --input: #72889b;
+  --ring: #0a7372;
+
+  --navy: #0b1f3a;
+  --mint: #5eead4;
+
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --success-strong: #166534;
+  --warning: #a16207;
+  --warning-soft: #fef3c7;
+  --warning-strong: #854d0e;
+  --danger: #c81e1e;
+  --danger-soft: #fee2e2;
+  --danger-strong: #991b1b;
+  --emergency: #b91c1c;
+
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.9);
+  --shadow-soft: 0 1px 2px rgb(11 31 58 / 0.04), 0 8px 24px -12px rgb(11 31 58 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 31 58 / 0.05), 0 18px 40px -16px rgb(11 31 58 / 0.22);
+
+  --mesh-a: rgb(14 165 164 / 0.22);
+  --mesh-b: rgb(94 234 212 / 0.28);
+  --mesh-c: rgb(29 95 209 / 0.12);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --background: #06121f;
+  --foreground: #e4eef5;
+  --card: #0b1b2e;
+  --card-foreground: #e4eef5;
+  --popover: #0e2036;
+  --popover-foreground: #e4eef5;
+
+  --primary: #19c2c0;
+  --primary-foreground: #04121f;
+  --primary-strong: #3dd9d6;
+  --secondary: #13263d;
+  --secondary-foreground: #e4eef5;
+  --muted: #10223a;
+  --muted-foreground: #9fb3c6;
+  --accent: #0f3a3f;
+  --accent-foreground: #d9fbf6;
+  --destructive: #dc2626;
+
+  --border: #1e3550;
+  --input: #5a7793;
+  --ring: #19c2c0;
+
+  --navy: #0b1f3a;
+  --mint: #5eead4;
+
+  --success: #4ade80;
+  --success-soft: #0f2e1d;
+  --success-strong: #86efac;
+  --warning: #fbbf24;
+  --warning-soft: #2e2410;
+  --warning-strong: #fcd34d;
+  --danger: #f87171;
+  --danger-soft: #3a1416;
+  --danger-strong: #fca5a5;
+  --emergency: #dc2626;
+
+  --glass: rgb(11 27 46 / 0.66);
+  --glass-border: rgb(148 180 210 / 0.16);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 40px -16px rgb(0 0 0 / 0.7);
+
+  --mesh-a: rgb(25 194 192 / 0.2);
+  --mesh-b: rgb(94 234 212 / 0.1);
+  --mesh-c: rgb(29 95 209 / 0.18);
+}

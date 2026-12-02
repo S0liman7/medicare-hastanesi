@@ -1,0 +1,14 @@
+{
+  "name": "@medicare/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Code shared by client and server: T.C. Kimlik No, phone, money and date formats, Turkish text, roles",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

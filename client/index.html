@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0B1F3A" />
+    <meta
+      name="description"
+      content="MediCare Hastanesi: online randevu, poliklinikler, doktorlar ve MediAsistan. Kurgusal bir demo projesidir."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>MediCare Hastanesi | Ataşehir, İstanbul</title>
+    <!--
+      Applies the saved language and theme before the first paint, so there is no
+      flash of the wrong direction or colours. Keep it tiny: it blocks rendering.
+    -->
+    <script>
+      (function () {
+        var p = {};
+        try {
+          p = JSON.parse(localStorage.getItem('mc-prefs') || '{}') || {};
+        } catch (e) {}
+        var d = document.documentElement;
+        var lang = p.lang === 'en' || p.lang === 'ar' ? p.lang : 'tr';
+        var dark =
+          p.theme === 'dark' ||
+          (p.theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        d.lang = lang;
+        d.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        d.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 1rem; font-family: sans-serif">
+        MediCare Hastanesi için JavaScript gerekir. This site needs JavaScript. Acil durumda 112.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

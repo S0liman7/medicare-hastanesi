@@ -1,0 +1,17 @@
+packages:
+  - client
+  - server
+  - shared
+
+# Exact versions only, so every install is reproducible.
+savePrefix: ''
+updateNotifier: false
+
+# jsx-a11y works on ESLint 10 but has not widened its declared peer range yet.
+peerDependencyRules:
+  allowedVersions:
+    'eslint-plugin-jsx-a11y>eslint': '10'
+
+# Install scripts stay blocked. esbuild ships its binary as an optional dependency.
+allowBuilds:
+  esbuild: false
